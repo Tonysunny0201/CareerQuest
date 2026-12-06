@@ -1,0 +1,14 @@
+:root {
+  color-scheme: dark;
+  --color-night: #10182c;
+  --color-panel: #1d2b46;
+  --color-border: #647b9c;
+  --color-text: #fff4dc;
+  --color-muted: #bdcce2;
+  --color-coin: #ffd45a;
+  --color-coin-shadow: #a75e24;
+  --color-grass: #8ed36b;
+  --color-ground: #b87a52;
+  --color-ink: #111a28;
+  --color-focus: #85e4ff;
+}
