@@ -1,0 +1,333 @@
+# CareerQuest — UNDERSTAND and PLAN
+
+Planning baseline: 2026-12-06. These are implementation decisions and proposed contracts, not implemented features. No app code is added in this session.
+
+## 1. Problem, users and success (six lines)
+
+1. Beginners often learn isolated web concepts without seeing how those concepts solve workplace problems.
+2. CareerQuest turns HTML, CSS, JavaScript and delivery practices into short, realistic Web Development tickets.
+3. Primary users are new developers and career changers; returning learners can choose a later starting rank.
+4. Players follow an original pixel-art world map through Intern, Junior, Mid and Senior, using an SOP Mentor when stuck.
+5. Product success means a learner can finish the selected route, explain the fixes, and resume after a reload on desktop or mobile.
+6. Delivery success means 12 reviewed missions, all three task types, accessible controls, passing checks, a working public URL, public commit history and an honest Evidence Pack within four weeks.
+
+## 2. Scope review and risk decisions
+
+Assume roughly 10–15 focused hours per week (40–60 hours total). This is a planning assumption, not confirmed availability; cut polish first if time is tighter.
+
+| Scope or gap | Decision and reason |
+| --- | --- |
+| Four levels plus three task engines and polished art | Keep four ranks with three missions each. Aim for a 30–45 minute full Beginner route, then measure with users. Content writing/review is a major part of the work. |
+| Side-scrolling platformer feel | Build a navigable map with a walking sprite and discrete nodes. Physics, jumping, enemies, collision and a game engine would compete with the learning loop. |
+| Fix-the-code can imply a full coding environment | Use a realistic snippet with one marked slot and replacement choices. Show the repaired snippet and explanation. No arbitrary execution, iframe preview, Monaco or equivalence testing in v1. |
+| Ordering/drag-and-drop | Ship labeled Move up/Move down buttons with keyboard and touch support. Drag/drop is optional after release. |
+| Sound, CRT and elaborate animation | Sound remains optional and muted on first use. Use a small set of original/licensed effects after the core loop. CRT is deferred; no flashing effect. Respect reduced motion. |
+| Topics as data | New topics using the existing task types require one JSON file, discovered by a topic loader. New interaction types or capabilities still require code. No topic marketplace or AI generation. |
+| Every player starts as Intern vs difficulty starts later | Beginner starts Intern; Intermediate starts Junior; Advanced starts Mid. Explain the placement on selection. Earlier levels are bypassed, not completed, and award no XP; a new run can start at Beginner. |
+| Missing scoring, promotion and completion rules | Use completion gates, with XP as feedback rather than a promotion threshold; see rules below. |
+| Missing persistence failure behavior | Version saves and content, validate before loading, preserve recoverable data, and show a clear recovery path. Storage denial keeps the run playable in memory with a visible saving warning. |
+| Missing learning feedback | Every mission has one objective, correct-answer explanation and useful incorrect-answer feedback. Replay the same run without farming XP. |
+| Missing content review and asset provenance | Review every solution against primary documentation. Keep source URLs with missions and asset/font licenses in assets/README.md when assets are introduced. Use original characters, sounds and world art inspired by the era. |
+| Day-one deploy | Publish a minimal shell during the first implementation session, subject to a Vercel account/project being available. No claim that a live URL exists today. |
+| Exact workshop stages missing | Use provisional labels for planning; official names/order and any submission details must be checked against supplied workshop material before evidence is finalized. |
+
+Do not add login, backend services, real labs, extra built topics, branching narratives or a mini-terminal. If behind schedule, remove optional sound and elaborate sprite transitions before reducing content quality or accessibility. Keep a minimum of two missions per rank only as an explicit later scope revision, not a silent change.
+
+## 3. Game rules to implement and test
+
+- Difficulties are placement presets, not three separately authored campaigns. Beginner: start at index 0 with 3 free hints per mission; Intermediate: index 1 with 2; Advanced: index 2 with 1. Free allowance resets for each mission.
+- Each mission has 3–5 sequential SOP hints. Reveal the next hint only; never charge twice for a previously revealed hint. All hints remain available even after the free allowance.
+- Mission XP is awarded on first correct completion only: `max(ceil(baseXp / 2), baseXp - 10 * max(0, hintsUsed - freeHints))`. Incorrect submissions have no XP penalty. Replay cannot change the saved award. No lives, timer or currency gate.
+- Complete missions in authored array order within the current rank. All required missions in that rank must be completed to promote. Promotion grants no extra XP. Completion of Senior ends the route with a career summary.
+- Hints reduce only that mission's potential XP; promotion depends on completions, so help cannot make a run unwinnable. Explain the XP effect before revealing a paid hint.
+- Levels before a placement start are marked bypassed. Their missions do not earn completion badges. Show earned XP and placement separately; do not imply a shorter Advanced route teaches the entire curriculum.
+- Save difficulty, hint reveals, draft answers, awarded completions and preferences after meaningful changes. Derive total XP, current rank and unlocked nodes from validated content and completion records; avoid conflicting copies of these values.
+- One active run per browser, plus preferences. A confirmed reset starts a new run; no cross-device sync, cloud recovery or multi-tab merge guarantee in v1. Refresh/resume must work in one tab.
+
+Suggested content progression: Intern = semantic HTML and accessible UI; Junior = CSS layout and small DOM bugs; Mid = JavaScript behavior, data and debugging; Senior = code review, accessibility trade-offs and simulated release decisions. Three missions at each rank, one of each task type. Senior is a narrative rank within a short learning game, not a professional qualification.
+
+## 4. Stack and dependency decisions
+
+| Technology | Reason |
+| --- | --- |
+| React + React DOM, Vite, TypeScript strict | Small static SPA, typed content contracts and fast local feedback. Use a supported Node LTS and compatible package versions at scaffold time; lock versions in package-lock.json. |
+| React context + useReducer | One small run state; keeps transitions centralized without a state-library dependency. Game rules stay pure under game/. |
+| Plain CSS and CSS custom properties | Pixel controls, responsive layout and a single palette without a heavy UI kit. Self-host a licensed pixel heading font with a readable body fallback. |
+| Motion for React (`motion` package, `motion/react` imports) | Modest map/sprite transitions within React; configure reduced motion. This updates the Framer Motion naming in the original proposal. |
+| JSON + Zod | A runtime content/save validator catches malformed data that TypeScript alone cannot validate. Derive runtime schemas consistently with the contract below and test them. |
+| localStorage via a persistence adapter | No server or account; keep storage I/O out of pure game rules. Save schema/content versions allow deliberate compatibility decisions. |
+| Vitest, React Testing Library, user-event, jest-dom, jsdom | Pure rule tests plus realistic UI interaction tests in a DOM environment. |
+| ESLint, TypeScript compiler and necessary React/TS lint plugins | npm run lint must include linting and type checking; npm run test must run once (vitest run) for CI. |
+| Vercel + GitHub Actions | Static hosting with a stable production URL; CI runs npm ci, lint, tests and build. No custom server. |
+
+These are reasons for future dependencies, not packages installed today. Record any additional package's purpose before adding it. Native labeled controls avoid a drag/drop library; a textarea/code display avoids an editor library. Browser Audio handles optional effects without an audio dependency. A screen-state union suffices for v1 navigation; revisit routing only if shareable screen URLs become a requirement.
+
+Primary reference checks used for this plan:
+
+- [React: reducer and context](https://react.dev/learn/scaling-up-with-reducer-and-context) supports the chosen state pattern.
+- [Vite: getting started](https://vite.dev/guide/) documents the React TypeScript scaffold.
+- [Motion: MotionConfig](https://motion.dev/docs/react-motion-config) documents the reduced-motion policy.
+
+## 5. Proposed folder structure
+
+```text
+src/
+  main.tsx
+  App.tsx
+  components/          # PixelButton, Dialog, HUD, SOPMentor, task renderers
+  screens/             # Title, TopicSelect, DifficultySelect, LevelMap, Mission, Result
+  game/                # pure placement, validation, scoring, hints, promotion rules
+  state/               # GameProvider and React reducer wiring
+  data/
+    schema.ts          # content types and runtime validation contract
+    loadTopics.ts      # discover JSON files; validate before play
+    topics/
+      web-development.json
+  persistence/         # versioned save schema, validation and storage adapter
+  styles/
+    palette.css
+    global.css
+  assets/              # original/licensed sprites, fonts, sounds, README.md
+  hooks/               # only reusable hooks actually needed
+  utils/               # only shared utilities actually needed
+  test/                # test setup; tests otherwise sit beside their subjects
+docs/
+  decisions.md
+  evidence/            # one file per confirmed/provisional lifecycle stage
+.github/workflows/     # CI added in implementation
+AGENTS.md
+README.md
+```
+
+Folders are a proposal, not scaffolding created now. Keep JSON narrative, objectives, options, explanations and hint text out of components. Keep pixel coordinates/presentation separate from learning content; derive map layout from mission order.
+
+## 6. Proposed TypeScript content contract (documentation only)
+
+Array order defines career, mission, hint and step order. IDs are stable strings, unique within their enclosing scope (mission IDs unique across a topic). References in correct answers must resolve to declared IDs. Tuples express the four-rank v1 product contract while rank names and content remain data.
+
+```ts
+type Difficulty = 'beginner' | 'intermediate' | 'advanced';
+type NonEmpty<T> = readonly [T, ...T[]];
+
+interface SourceReference {
+  title: string;
+  url: string;
+}
+
+interface Hint {
+  id: string;
+  title: string;
+  text: string;
+}
+
+interface Choice {
+  id: string;
+  text: string;
+  feedback: string; // why this choice helps or fails
+}
+
+interface MissionBase {
+  id: string;
+  title: string;
+  objective: string;
+  ticket: { from: string; subject: string; body: string };
+  baseXp: number;
+  hints: NonEmpty<Hint>; // runtime rule: 3–5, progressive disclosure
+  explanation: string;
+  sources: NonEmpty<SourceReference>;
+}
+
+interface ScenarioMission extends MissionBase {
+  type: 'multiple-choice';
+  prompt: string;
+  options: NonEmpty<Choice>;
+  correctOptionId: string;
+}
+
+interface CodeFixMission extends MissionBase {
+  type: 'fix-the-code';
+  prompt: string;
+  language: 'html' | 'css' | 'javascript';
+  codeTemplate: string; // contains exactly one {{fix}} slot
+  initialCode: string; // current faulty replacement shown at the slot
+  replacements: NonEmpty<Choice>; // Choice.text is literal replacement code
+  correctReplacementId: string;
+}
+
+interface OrderingMission extends MissionBase {
+  type: 'ordering';
+  prompt: string;
+  steps: NonEmpty<{ id: string; text: string }>;
+  initialOrder: NonEmpty<string>;
+  correctOrder: NonEmpty<string>;
+  incorrectFeedback: string;
+}
+
+type Mission = ScenarioMission | CodeFixMission | OrderingMission;
+
+interface CareerLevel {
+  id: string;
+  title: string;
+  summary: string;
+  missions: NonEmpty<Mission>; // all required, unlocked in array order
+}
+
+interface Topic {
+  schemaVersion: 1;
+  contentVersion: number;
+  id: string;
+  title: string;
+  description: string;
+  levels: readonly [CareerLevel, CareerLevel, CareerLevel, CareerLevel];
+}
+
+interface DifficultyPreset {
+  startLevelIndex: 0 | 1 | 2;
+  freeHintsPerMission: number;
+}
+type DifficultyRules = Readonly<Record<Difficulty, DifficultyPreset>>;
+// DifficultyRules belongs in game/, not in each topic JSON.
+
+type MissionAnswer =
+  | { type: 'multiple-choice'; optionId: string }
+  | { type: 'fix-the-code'; replacementId: string }
+  | { type: 'ordering'; stepIds: readonly string[] };
+
+interface MissionProgress {
+  revealedHintIds: readonly string[];
+  draftAnswer?: MissionAnswer;
+  completion?: { awardedXp: number; completedAt: string };
+}
+
+interface SavedRun {
+  saveVersion: 1;
+  topicId: string;
+  contentVersion: number;
+  difficulty: Difficulty;
+  missionProgress: Readonly<Record<string, MissionProgress>>;
+  preferences: { soundEnabled: boolean };
+}
+```
+
+Future validation must reject empty text/IDs, duplicate IDs, invalid references, non-integer/non-positive XP or content versions, fewer than two choices, missing/multiple fix slots, malformed sources, or ordering lists that are not permutations of all step IDs. The initial ordering must differ from the solution. Content acceptance enforces three missions per level and coverage of all three types; the generic contract permits other mission counts in future topics. Hint IDs in saves must form a prefix of the authored chain; draft answers must match their mission type and references. Save awards must be in bounds and consistent with difficulty/hints; browser saves are convenience data, not tamper-proof credentials.
+
+Parse JSON/storage as unknown and validate before use. Save schemaVersion (saveVersion) and topic contentVersion are separate. Unsupported saves must not be silently overwritten: offer a reset, explain local-only recovery limits, and migrate only explicitly supported versions. Show content errors with an actionable message rather than starting a broken run. Render snippets as text; never inject raw HTML or execute user/content JavaScript. Answer keys are intentionally visible in this educational client app.
+
+## 7. Example mission JSON
+
+This is one mission object inside a level's missions array, not a complete topic file. It demonstrates a short SOP chain that moves from identifying the symptom to applying the correction.
+
+```json
+{
+  "id": "intern-button-type",
+  "type": "fix-the-code",
+  "title": "Stop the preview from submitting",
+  "objective": "Choose the correct button type for an action that must not submit a form.",
+  "ticket": {
+    "from": "Design team",
+    "subject": "Preview button submits the signup form",
+    "body": "Our Preview button sits inside the signup form. Its click handler already opens a preview, but clicking it also submits the form. Fix the button markup so Preview only performs its existing click action."
+  },
+  "baseXp": 100,
+  "prompt": "Replace the marked opening tag. Keep a native button so keyboard activation still works.",
+  "language": "html",
+  "codeTemplate": "<form action=\"/signup\">\n  <input name=\"email\" aria-label=\"Email\" />\n  {{fix}}Preview</button>\n</form>",
+  "initialCode": "<button>",
+  "replacements": [
+    {
+      "id": "submit",
+      "text": "<button type=\"submit\">",
+      "feedback": "This explicitly makes the button submit the form; the unwanted submission remains."
+    },
+    {
+      "id": "button",
+      "text": "<button type=\"button\">",
+      "feedback": "This button has no default form-submission action and can keep its existing click handler."
+    },
+    {
+      "id": "reset",
+      "text": "<button type=\"reset\">",
+      "feedback": "This resets form controls, which is a different unwanted side effect."
+    }
+  ],
+  "correctReplacementId": "button",
+  "hints": [
+    {
+      "id": "inspect-context",
+      "title": "Inspect the context",
+      "text": "The click handler is already working. Look at the form surrounding the button and consider its default behavior."
+    },
+    {
+      "id": "check-type",
+      "title": "Check the button type",
+      "text": "For this ordinary button inside a form, omitting the type allows form submission. Compare the submit, reset and button values."
+    },
+    {
+      "id": "apply-fix",
+      "title": "Apply the correction",
+      "text": "Choose type=\"button\" to keep a clickable native button without the default submit or reset action."
+    }
+  ],
+  "explanation": "Use type=\"button\" for this non-submit action. It retains the native button's keyboard behavior while the existing click handler opens the preview.",
+  "sources": [
+    {
+      "title": "HTML Standard: the button element",
+      "url": "https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element"
+    }
+  ]
+}
+```
+
+## 8. Milestones in build order
+
+The eight working stage labels are **Understand → Plan → Design → Build → Test → Review → Deploy → Automate**. Only UNDERSTAND and PLAN are confirmed by the current request; the remainder and their ordering are provisional until workshop material is available. Stages recur during delivery; the table is build order, not a claim that testing starts at the end.
+
+| # | Week | Stage (working label) | Small task and acceptance gate |
+| --- | --- | --- | --- |
+| 1 | 1 | Understand | Capture users, problem, constraints and scope risks; retain workshop-stage verification as an explicit open item. |
+| 2 | 1 | Plan | Agree the baseline stack, 12-mission budget, difficulty/XP rules and content/save contracts in this document. |
+| 3 | 1 | Design | Sketch title, placement, map, ticket, hints and results at mobile/desktop widths; choose palette, original sprite and readable typography. |
+| 4 | 1 | Build | Scaffold React/Vite/strict TS, test setup and lint/type-check scripts; record actual dependency versions and reasons. |
+| 5 | 1 | Deploy | Deploy the minimal shell to Vercel and record the URL; verify the production page loads. |
+| 6 | 1 | Build | Add content schemas, JSON discovery and validation; load the first reviewed Intern mission and test invalid data rejection. |
+| 7 | 1 | Build | Implement pure placement, scoring, hint and promotion rules with boundary tests, including no XP farming or hint-induced dead ends. |
+| 8 | 2 | Build | Add reducer/provider plus persistence adapter; test fresh, resumed, corrupt, incompatible and unavailable-storage states. |
+| 9 | 2 | Build | Build title/topic/placement selection and the basic map; start or resume a run using accessible controls. |
+| 10 | 2 | Build | Build ticket/answer/feedback shell and multiple-choice renderer; correct/incorrect outcomes work with keyboard and touch. |
+| 11 | 2 | Build | Integrate sequential SOP Mentor disclosure and first-completion XP/results; verify reload preserves hint use. |
+| 12 | 2 | Build | Add guided code-fix renderer and repaired-snippet feedback; complete a full Intern-to-Junior vertical slice. |
+| 13 | 3 | Build | Add ordering renderer with move buttons, focus retention and a position announcement; test exact sequence validation. |
+| 14 | 3 | Design | Author the remaining tickets to reach 12 (one of each type per rank), each with objective, explanation, progressive hints and sources. |
+| 15 | 3 | Review | Review all 12 answers and distractors against sources; play every placement route and replace ambiguous tasks. |
+| 16 | 3 | Build | Finish promotion/ending screens and map walking; add original/licensed assets and optional muted effects if on schedule. |
+| 17 | 4 | Test | Run the full journey at desktop and mobile widths: keyboard, touch, focus, contrast, reduced motion, audio off, refresh and reset; fix blockers. |
+| 18 | 4 | Review | Observe 2–3 target learners if available; record time, confusion and hint use without adding analytics; prioritize content/flow fixes. |
+| 19 | 4 | Automate | Add CI for npm ci, lint, non-watch tests and build; document deploy/rollback checks and ensure a clean commit passes. |
+| 20 | 4 | Deploy | Verify the public repository and live production URL, finalize README/Evidence Pack with verified lifecycle labels, run release checks and tag the submission. |
+
+Tasks 1–2 are delivered as a planning baseline in this session; no app implementation is authorized yet. Every later meaningful session appends evidence under its stage. Week 4 includes a buffer for fixes and submission; optional polish must not consume it.
+
+## 9. Open items and verification limits
+
+- CareerQuest remains the working title. Naming does not block the foundation.
+- Official workshop lifecycle material and actual weekly availability are not supplied. The plan proceeds with explicit assumptions rather than invented confirmation.
+- No package.json, npm scripts, application, Vercel configuration or live URL exists at planning time. Browser acceptance and app checks become executable after scaffolding; no application test pass is claimed here.
+- The contract above is proposed documentation. Runtime validation, TypeScript compilation and game tests belong to implementation, not this planning session.
+
+## 10. Planning verification — 2026-12-06
+
+### Lint
+
+`npm run lint` was attempted and exited 1: ENOENT, no package.json. No lint pass is claimed.
+
+### Tests
+
+`npm run test` was attempted and exited 1 for the same missing manifest. No app tests exist yet.
+
+### Build
+
+`npm run build` was attempted and exited 1 for the same missing manifest. No app build or browser/deploy verification is possible at this stage.
+
+### Documentation
+
+`git diff --check` passed. The example JSON parsed successfully; its answer reference and three-hint chain were checked. The button behavior was checked against the linked HTML Standard. Only planning documentation changed; no scaffold or app code was created.

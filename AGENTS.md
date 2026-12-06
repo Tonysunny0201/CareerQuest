@@ -16,15 +16,15 @@ the player through a task step by step when they are stuck.
 - Solo project for the "Build with Codex" challenge. Submission needs: public repo with commit
   history + this file, a Codex Evidence Pack, and a live URL.
 
-## 2. Tech stack (proposed — change here if it changes)
+## 2. Tech stack (planning baseline — see docs/decisions.md)
 
 - React + Vite + TypeScript
-- Framer Motion for sprite movement, level-map animation, transitions
+- Motion for React (`motion/react`) for sprite movement and transitions; respect reduced motion
 - Pixel-art UI built with plain CSS (pixel font such as "Press Start 2P", chunky borders,
   limited colour palette). No heavy UI kit.
 - Sound: small 8-bit sound effects, **muted by default**, with a mute/unmute toggle
 - Data: JSON files in `src/data/topics/` (one file per topic)
-- State: React context or Zustand (decide in Week 1, record in docs/decisions.md)
+- State: React context + useReducer; pure game rules and versioned localStorage persistence
 - Tests: Vitest + React Testing Library
 - Deploy: Vercel (deploy from day 1, keep the live URL working at all times)
 
@@ -46,6 +46,8 @@ Before saying a task is done, run `npm run lint`, `npm run test` and `npm run bu
 src/
   components/      # reusable UI (pixel buttons, dialog boxes, HUD)
   game/            # game logic: level engine, scoring, promotion rules
+  state/           # React provider/reducer wiring
+  styles/          # palette, global and pixel UI styles
   screens/         # Title, TopicSelect, LevelMap, Mission, Result
   data/topics/     # topic content as JSON (see section 6)
   assets/          # sprites, sounds, fonts
@@ -76,8 +78,9 @@ README.md
 - Each mission is a realistic work task (a client bug report, a code review, a broken deploy)
   with: a story/ticket text, a task type, the correct answer or check, an SOP Mentor hint
   chain (step-by-step, revealing a little more each time), and XP value.
-- Mission types (start with 3): multiple-choice scenario, fix-the-code, ordering/drag-drop.
-  A mini-terminal type is optional later.
+- v1: 12 missions (3 per level). Types: multiple-choice scenario, guided fix-the-code
+  (choose a replacement for one marked slot), and ordering with move buttons.
+  Free-form code execution, drag/drop and a mini-terminal are deferred.
 - The three starting difficulties change which level the player starts at and how many hints
   are free. Keep this logic in `src/game/`, not scattered in UI code.
 - Content must be accurate. If unsure about a technical fact, mark it with `TODO: verify`
@@ -98,8 +101,10 @@ README.md
 The challenge is judged on the whole lifecycle, not just coding. For each task, state which
 lifecycle stage it belongs to and work accordingly.
 
-Lifecycle stages (confirm the exact names and order from the workshop material and
-edit this list): **Understand → … → Automate** (8 stages in total).
+Workshop lifecycle names/order are unverified: material is not in this repo.
+Working labels only: **Understand → Plan → Design → Build → Test → Review → Deploy → Automate**.
+Replace these with the official eight stages when workshop material is supplied; do not
+present this working sequence as confirmed challenge guidance.
 
 For every meaningful Codex session, add a short entry to `docs/evidence/` (one file per
 stage, appended over time) using this template:
@@ -145,7 +150,7 @@ Model and effort guidance (adjust after experimenting, and record the reasoning)
 
 ## 12. Known decisions and open questions
 
-- [ ] State management choice
+- [x] State management: React context + useReducer
 - [ ] Final project name
-- [ ] Which 3 mission types ship in v1
-- [ ] Whether AI-generated topics make it into v1 (default: no, only if time remains)
+- [x] Mission types: multiple-choice, guided code fix, ordering with move buttons
+- [x] AI-generated topics excluded from v1
