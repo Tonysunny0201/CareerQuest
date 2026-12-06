@@ -1,0 +1,58 @@
+{
+  "id": "intern-button-type",
+  "type": "fix-the-code",
+  "title": "Stop the preview from submitting",
+  "objective": "Choose the correct button type for an action that must not submit a form.",
+  "ticket": {
+    "from": "Design team",
+    "subject": "Preview button submits the signup form",
+    "body": "Our Preview button sits inside the signup form. Its click handler already opens a preview, but clicking it also submits the form. Fix the button markup so Preview only performs its existing click action."
+  },
+  "baseXp": 100,
+  "prompt": "Replace the marked opening tag. Keep a native button so keyboard activation still works.",
+  "language": "html",
+  "codeTemplate": "<form action=\"/signup\">\n  <input name=\"email\" aria-label=\"Email\" />\n  {{fix}}Preview</button>\n</form>",
+  "initialCode": "<button>",
+  "replacements": [
+    {
+      "id": "submit",
+      "text": "<button type=\"submit\">",
+      "feedback": "This explicitly makes the button submit the form; the unwanted submission remains."
+    },
+    {
+      "id": "button",
+      "text": "<button type=\"button\">",
+      "feedback": "This button has no default form-submission action and can keep its existing click handler."
+    },
+    {
+      "id": "reset",
+      "text": "<button type=\"reset\">",
+      "feedback": "This resets form controls, which is a different unwanted side effect."
+    }
+  ],
+  "correctReplacementId": "button",
+  "hints": [
+    {
+      "id": "inspect-context",
+      "title": "Inspect the context",
+      "text": "The click handler is already working. Look at the form surrounding the button and consider its default behavior."
+    },
+    {
+      "id": "check-type",
+      "title": "Check the button type",
+      "text": "For this ordinary button inside a form, omitting the type allows form submission. Compare the submit, reset and button values."
+    },
+    {
+      "id": "apply-fix",
+      "title": "Apply the correction",
+      "text": "Choose type=\"button\" to keep a clickable native button without the default submit or reset action."
+    }
+  ],
+  "explanation": "Use type=\"button\" for this non-submit action. It retains the native button's keyboard behavior while the existing click handler opens the preview.",
+  "sources": [
+    {
+      "title": "HTML Standard: the button element",
+      "url": "https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element"
+    }
+  ]
+}
