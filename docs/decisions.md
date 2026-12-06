@@ -62,6 +62,8 @@ Suggested content progression: Intern = semantic HTML and accessible UI; Junior 
 
 These are reasons for future dependencies, not packages installed today. Record any additional package's purpose before adding it. Native labeled controls avoid a drag/drop library; a textarea/code display avoids an editor library. Browser Audio handles optional effects without an audio dependency. A screen-state union suffices for v1 navigation; revisit routing only if shareable screen URLs become a requirement.
 
+Scaffold dependency additions: `@vitejs/plugin-react` supplies React JSX/refresh integration; `@types/react`, `@types/react-dom` and `@types/node` type the app and tooling; `@eslint/js`, `typescript-eslint`, `globals`, `eslint-plugin-react-hooks` and `eslint-plugin-react-refresh` support the planned lint configuration. `@fontsource/press-start-2p` supplies a self-hosted OFL pixel font without a runtime font service. Exact installed versions are recorded in package-lock.json.
+
 Primary reference checks used for this plan:
 
 - [React: reducer and context](https://react.dev/learn/scaling-up-with-reducer-and-context) supports the chosen state pattern.
