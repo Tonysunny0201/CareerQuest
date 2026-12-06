@@ -1,0 +1,27 @@
+.title-screen {
+  position: relative;
+  min-height: 100svh;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem clamp(1.25rem, 5vw, 4rem) 5rem;
+}
+
+.title-hud { display: flex; justify-content: space-between; gap: 1.5rem; color: var(--color-muted); font-size: 0.5625rem; }
+.title-hero { padding: clamp(2.5rem, 7vw, 5rem) 0 2rem; text-align: center; }
+.title-eyebrow { font-size: 0.625rem; color: var(--color-grass); line-height: 2; }
+.title-hero h1 { margin: 1.25rem 0; text-shadow: 4px 4px 0 var(--color-ink); }
+.title-hero h1 span { color: var(--color-coin); }
+.title-description { margin: 0 auto; color: var(--color-muted); }
+.title-blocks { display: flex; justify-content: center; gap: 8px; margin: 2rem auto; }
+.title-blocks i { width: 28px; height: 28px; border: 3px solid var(--color-coin-shadow); background: var(--color-coin); box-shadow: inset -3px -3px 0 var(--color-coin-shadow); }
+.title-blocks i:nth-child(2) { transform: translateY(-12px); }
+.title-status { margin: 1.5rem auto 0; font-size: 0.875rem; color: var(--color-muted); }
+.title-footer { margin: 2rem 0 0; text-align: center; color: var(--color-muted); }
+.title-footer .pixel-label { font-size: 0.5625rem; line-height: 2; }
+.title-footer p { margin: 0.75rem auto; font-size: 0.875rem; }
+.title-ground { position: absolute; bottom: 0; left: 0; right: 0; height: 24px; background: var(--color-ground); border-top: 6px solid var(--color-grass); }
+
+@media (max-width: 420px) {
+  .title-hud { font-size: 0.5rem; }
+  .title-hero h1 span { display: block; }
+}
