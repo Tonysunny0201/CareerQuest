@@ -1,6 +1,6 @@
 # CareerQuest — UNDERSTAND and PLAN
 
-Planning baseline: 2026-12-06. These are implementation decisions and proposed contracts, not implemented features. No app code is added in this session.
+Planning baseline: 2026-12-06, revised before scaffolding at the user's request. Contracts below guide implementation; scaffold status and verification are tracked separately in docs/evidence/03-scaffold.md.
 
 ## 1. Problem, users and success (six lines)
 
@@ -21,11 +21,11 @@ Assume roughly 10–15 focused hours per week (40–60 hours total). This is a p
 | Side-scrolling platformer feel | Build a navigable map with a walking sprite and discrete nodes. Physics, jumping, enemies, collision and a game engine would compete with the learning loop. |
 | Fix-the-code can imply a full coding environment | Use a realistic snippet with one marked slot and replacement choices. Show the repaired snippet and explanation. No arbitrary execution, iframe preview, Monaco or equivalence testing in v1. |
 | Ordering/drag-and-drop | Ship labeled Move up/Move down buttons with keyboard and touch support. Drag/drop is optional after release. |
-| Sound, CRT and elaborate animation | Sound remains optional and muted on first use. Use a small set of original/licensed effects after the core loop. CRT is deferred; no flashing effect. Respect reduced motion. |
+| Sound, CRT and elaborate animation | Add a small set of original/licensed, muted-by-default effects in Weeks 2–3 alongside renderer feedback. Include completion coin/block pops, a rank-end flag, a level-up fanfare screen and an animated title. CRT is deferred; no flashing effect. Respect reduced motion. |
 | Topics as data | New topics using the existing task types require one JSON file, discovered by a topic loader. New interaction types or capabilities still require code. No topic marketplace or AI generation. |
 | Every player starts as Intern vs difficulty starts later | Beginner starts Intern; Intermediate starts Junior; Advanced starts Mid. Explain the placement on selection. Earlier levels are bypassed, not completed, and award no XP; a new run can start at Beginner. |
 | Missing scoring, promotion and completion rules | Use completion gates, with XP as feedback rather than a promotion threshold; see rules below. |
-| Missing persistence failure behavior | Version saves and content, validate before loading, preserve recoverable data, and show a clear recovery path. Storage denial keeps the run playable in memory with a visible saving warning. |
+| Missing persistence failure behavior | Keep one versioned save. Wrap storage access and JSON parsing in try/catch, check the supported version and minimal required fields, and offer Start new run for corrupt/incompatible saves. No migration framework or Zod save schema. Storage denial keeps the run playable in memory with a saving warning. |
 | Missing learning feedback | Every mission has one objective, correct-answer explanation and useful incorrect-answer feedback. Replay the same run without farming XP. |
 | Missing content review and asset provenance | Review every solution against primary documentation. Keep source URLs with missions and asset/font licenses in assets/README.md when assets are introduced. Use original characters, sounds and world art inspired by the era. |
 | Day-one deploy | Publish a minimal shell during the first implementation session, subject to a Vercel account/project being available. No claim that a live URL exists today. |
@@ -54,8 +54,8 @@ Suggested content progression: Intern = semantic HTML and accessible UI; Junior 
 | React context + useReducer | One small run state; keeps transitions centralized without a state-library dependency. Game rules stay pure under game/. |
 | Plain CSS and CSS custom properties | Pixel controls, responsive layout and a single palette without a heavy UI kit. Self-host a licensed pixel heading font with a readable body fallback. |
 | Motion for React (`motion` package, `motion/react` imports) | Modest map/sprite transitions within React; configure reduced motion. This updates the Framer Motion naming in the original proposal. |
-| JSON + Zod | A runtime content/save validator catches malformed data that TypeScript alone cannot validate. Derive runtime schemas consistently with the contract below and test them. |
-| localStorage via a persistence adapter | No server or account; keep storage I/O out of pure game rules. Save schema/content versions allow deliberate compatibility decisions. |
+| JSON + Zod | Runtime validation for topic content only; infer content TypeScript types from the schemas to keep one source of truth. |
+| localStorage via a persistence adapter | One versioned save; try/catch around load/parse/write, small hand-written shape/version guards and a Start new run fallback. No save migrations or Zod save validation in v1. |
 | Vitest, React Testing Library, user-event, jest-dom, jsdom | Pure rule tests plus realistic UI interaction tests in a DOM environment. |
 | ESLint, TypeScript compiler and necessary React/TS lint plugins | npm run lint must include linting and type checking; npm run test must run once (vitest run) for CI. |
 | Vercel + GitHub Actions | Static hosting with a stable production URL; CI runs npm ci, lint, tests and build. No custom server. |
@@ -83,7 +83,7 @@ src/
     loadTopics.ts      # discover JSON files; validate before play
     topics/
       web-development.json
-  persistence/         # versioned save schema, validation and storage adapter
+  persistence/         # versioned save, try/catch load and Start new run fallback
   styles/
     palette.css
     global.css
@@ -209,9 +209,9 @@ interface SavedRun {
 }
 ```
 
-Future validation must reject empty text/IDs, duplicate IDs, invalid references, non-integer/non-positive XP or content versions, fewer than two choices, missing/multiple fix slots, malformed sources, or ordering lists that are not permutations of all step IDs. The initial ordering must differ from the solution. Content acceptance enforces three missions per level and coverage of all three types; the generic contract permits other mission counts in future topics. Hint IDs in saves must form a prefix of the authored chain; draft answers must match their mission type and references. Save awards must be in bounds and consistent with difficulty/hints; browser saves are convenience data, not tamper-proof credentials.
+Topic content validation must reject empty text/IDs, duplicate IDs, invalid references, non-integer/non-positive XP or content versions, fewer than two choices, missing/multiple fix slots, malformed sources, or ordering lists that are not permutations of all step IDs. The initial ordering must differ from the solution. Release content acceptance enforces three missions per level and coverage of all three types; the generic contract permits other mission counts in future topics. Save loading uses only simple version/shape guards; browser saves are convenience data, not tamper-proof credentials.
 
-Parse JSON/storage as unknown and validate before use. Save schemaVersion (saveVersion) and topic contentVersion are separate. Unsupported saves must not be silently overwritten: offer a reset, explain local-only recovery limits, and migrate only explicitly supported versions. Show content errors with an actionable message rather than starting a broken run. Render snippets as text; never inject raw HTML or execute user/content JavaScript. Answer keys are intentionally visible in this educational client app.
+Parse topic JSON as unknown and validate with Zod before use. Persistence is deliberately simpler: wrap localStorage access and JSON.parse in try/catch, check saveVersion/contentVersion and minimal required fields, then load or offer Start new run. Do not silently overwrite an unreadable save before the player chooses that fallback. No migrations, recovery tooling or Zod save schemas. Show content errors with an actionable message rather than starting a broken run. Render snippets as text; never inject raw HTML or execute user/content JavaScript. Answer keys are intentionally visible in this educational client app.
 
 ## 7. Example mission JSON
 
@@ -286,26 +286,36 @@ The eight working stage labels are **Understand → Plan → Design → Build �
 | --- | --- | --- | --- |
 | 1 | 1 | Understand | Capture users, problem, constraints and scope risks; retain workshop-stage verification as an explicit open item. |
 | 2 | 1 | Plan | Agree the baseline stack, 12-mission budget, difficulty/XP rules and content/save contracts in this document. |
-| 3 | 1 | Design | Sketch title, placement, map, ticket, hints and results at mobile/desktop widths; choose palette, original sprite and readable typography. |
+| 3 | 1 | Design | Sketch title, placement, map, ticket, hints and results at mobile/desktop widths; choose palette, original sprite and readable typography. Use the game-feel checklist below; schedule feedback and muted sound in Weeks 2–3. |
 | 4 | 1 | Build | Scaffold React/Vite/strict TS, test setup and lint/type-check scripts; record actual dependency versions and reasons. |
 | 5 | 1 | Deploy | Deploy the minimal shell to Vercel and record the URL; verify the production page loads. |
 | 6 | 1 | Build | Add content schemas, JSON discovery and validation; load the first reviewed Intern mission and test invalid data rejection. |
 | 7 | 1 | Build | Implement pure placement, scoring, hint and promotion rules with boundary tests, including no XP farming or hint-induced dead ends. |
-| 8 | 2 | Build | Add reducer/provider plus persistence adapter; test fresh, resumed, corrupt, incompatible and unavailable-storage states. |
+| 8 | 2 | Build | Add run state to the scaffold provider plus a versioned save adapter: try/catch load/parse/write and Start new run fallback. Test fresh, resumed, corrupt, incompatible and unavailable-storage states; no Zod save schema. |
 | 9 | 2 | Build | Build title/topic/placement selection and the basic map; start or resume a run using accessible controls. |
-| 10 | 2 | Build | Build ticket/answer/feedback shell and multiple-choice renderer; correct/incorrect outcomes work with keyboard and touch. |
+| 10 | 2 | Build + Review | Build ticket/answer/feedback shell and multiple-choice renderer; immediately write and source-review one multiple-choice mission per rank (four total). Correct/incorrect outcomes work with keyboard and touch. |
 | 11 | 2 | Build | Integrate sequential SOP Mentor disclosure and first-completion XP/results; verify reload preserves hint use. |
-| 12 | 2 | Build | Add guided code-fix renderer and repaired-snippet feedback; complete a full Intern-to-Junior vertical slice. |
-| 13 | 3 | Build | Add ordering renderer with move buttons, focus retention and a position announcement; test exact sequence validation. |
-| 14 | 3 | Design | Author the remaining tickets to reach 12 (one of each type per rank), each with objective, explanation, progressive hints and sources. |
+| 12 | 2–3 | Build + Review | Add guided code-fix renderer and repaired-snippet feedback; immediately write and source-review one code-fix mission per rank (four total, including the example). Add completion pop feedback and muted effects. |
+| 13 | 3 | Build + Review | Add ordering renderer with move buttons, focus retention and a position announcement; test exact sequence validation. Immediately write and source-review one ordering mission per rank (four total). Complete a full Intern-to-Junior vertical slice. |
+| 14 | 2–4 | Design + Review | Content is continuous: each renderer is finished only when its four rank missions are written and reviewed (tasks 10, 12, 13). In Week 4, revise these 12 missions from playtest findings; do not leave first drafts for a bulk content sprint. Each has an objective, explanation, progressive hints and sources. |
 | 15 | 3 | Review | Review all 12 answers and distractors against sources; play every placement route and replace ambiguous tasks. |
-| 16 | 3 | Build | Finish promotion/ending screens and map walking; add original/licensed assets and optional muted effects if on schedule. |
+| 16 | 2–3 | Build | Finish promotion/ending screens, map walking, animated title, end-of-level flag and level-up fanfare screen; integrate original/licensed, muted-by-default effects alongside renderer work. |
 | 17 | 4 | Test | Run the full journey at desktop and mobile widths: keyboard, touch, focus, contrast, reduced motion, audio off, refresh and reset; fix blockers. |
 | 18 | 4 | Review | Observe 2–3 target learners if available; record time, confusion and hint use without adding analytics; prioritize content/flow fixes. |
 | 19 | 4 | Automate | Add CI for npm ci, lint, non-watch tests and build; document deploy/rollback checks and ensure a clean commit passes. |
 | 20 | 4 | Deploy | Verify the public repository and live production URL, finalize README/Evidence Pack with verified lifecycle labels, run release checks and tag the submission. |
 
-Tasks 1–2 are delivered as a planning baseline in this session; no app implementation is authorized yet. Every later meaningful session appends evidence under its stage. Week 4 includes a buffer for fixes and submission; optional polish must not consume it.
+Tasks 1–2 are the planning baseline. Scaffolding is now authorized; full game systems remain later milestones. Every meaningful session appends evidence under its stage. Week 4 includes content revisions, fixes and submission rather than first-time content authoring.
+
+### Design milestone: game-feel checklist
+
+- [ ] Coin/block pop when a mission completes (Weeks 2–3).
+- [ ] End-of-level flag when a rank is cleared (Weeks 2–3).
+- [ ] Level-up fanfare screen with a visible promotion message (Weeks 2–3).
+- [ ] Animated title screen, with a static reduced-motion alternative (Weeks 2–3; scaffold starts with a placeholder).
+- [ ] Original/licensed sound effects in Weeks 2–3, muted by default with an explicit toggle; all feedback also works silently.
+
+All movement respects reduced motion. These are planned game features, not required for the title placeholder scaffold.
 
 ## 9. Open items and verification limits
 
