@@ -343,3 +343,13 @@ All movement respects reduced motion. These are planned game features, not requi
 ### Documentation
 
 `git diff --check` passed. The example JSON parsed successfully; its answer reference and three-hint chain were checked. The button behavior was checked against the linked HTML Standard. Only planning documentation changed; no scaffold or app code was created.
+
+## 11. Scaffold status — 2026-12-06
+
+The earlier planning verification is historical. The foundation now runs with React/React DOM 19.3.1, Vite 8.4.1, TypeScript 6.0.3 (strict), Context/useReducer for screen navigation, plain CSS, Motion 15.0.1, Zod 4.6.7, Vitest 5.1.2, React Testing Library and ESLint 10.16.0. Resolved versions are locked in package-lock.json. ESLint 9 was replaced after npm reported it unsupported.
+
+Implemented: palette.css, self-hosted Press Start 2P, PixelButton, non-modal DialogBox panel, responsive title placeholder, preview navigation, first keyboard interaction test, and content-only mission/level/topic Zod schemas with inferred TypeScript types. The exact example JSON is a fixture under src/data/fixtures/; src/data/topics/ stays empty until a complete reviewed topic is authored. schemas support four ranks and all three task variants; release content coverage is a later gate.
+
+No run persistence is implemented in this scaffold. Its planned behavior remains one versioned save with try/catch and Start new run fallback; Zod is reserved for topic content. Game rules, topic discovery, task renderers, effects/animation and deployment remain later milestones.
+
+Final scaffold checks: lint/type-check passed, 32 tests across 2 files passed, build passed. Desktop/mobile browser checks passed at 1280×800 and 375×812. See [scaffold evidence](evidence/03-scaffold.md) for real commands, failures corrected and commit references.
