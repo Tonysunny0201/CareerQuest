@@ -5,9 +5,10 @@ import './Title.css';
 interface TitleProps {
   previewOpen: boolean;
   onPreview: () => void;
+  settings?: ReactNode;
 }
 
-export function Title({ previewOpen, onPreview }: TitleProps) {
+export function Title({ previewOpen, onPreview, settings }: TitleProps) {
   return (
     <main className="title-screen">
       <header className="title-hud pixel-label">
@@ -33,7 +34,8 @@ export function Title({ previewOpen, onPreview }: TitleProps) {
         <span className="pixel-label">LEARN · BUILD · LEVEL UP</span>
         <p>Made for curious minds. Keyboard and touch welcome.</p>
       </footer>
-      <div className="title-ground" aria-hidden="true" />
+      {settings}
     </main>
   );
 }
+import type { ReactNode } from 'react';
