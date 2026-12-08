@@ -91,21 +91,33 @@ export const careerLevelSchema = z.object({
   missions: z.array(missionSchema).min(1).refine(uniqueIds, 'Mission IDs must be unique within a level'),
 }).strict();
 
-export const topicSchema = z.object({
+const topicFields = {
   schemaVersion: z.literal(1),
   contentVersion: z.number().int().positive(),
   id: text,
   title: text,
   description: text,
-  levels: z.tuple([careerLevelSchema, careerLevelSchema, careerLevelSchema, careerLevelSchema]),
-}).strict().superRefine((topic, ctx) => {
+};
+
+function validateTopicIds(topic: { levels: readonly z.infer<typeof careerLevelSchema>[] }, ctx: z.RefinementCtx) {
   if (!uniqueIds(topic.levels)) {
     ctx.addIssue({ code: 'custom', path: ['levels'], message: 'Level IDs must be unique' });
   }
   if (!uniqueIds(topic.levels.flatMap((level) => level.missions))) {
     ctx.addIssue({ code: 'custom', path: ['levels'], message: 'Mission IDs must be unique across the topic' });
   }
-});
+}
+
+export const topicSchema = z.object({
+  ...topicFields,
+  levels: z.tuple([careerLevelSchema, careerLevelSchema, careerLevelSchema, careerLevelSchema]),
+}).strict().superRefine(validateTopicIds);
+
+export const draftTopicSchema = z.object({
+  ...topicFields,
+  status: z.literal('draft'),
+  levels: z.tuple([careerLevelSchema], careerLevelSchema).refine((levels) => levels.length <= 3, 'A draft must have one to three levels'),
+}).strict().superRefine(validateTopicIds);
 
 // Infer types from runtime schemas so content validation and consumers cannot drift.
 export type SourceReference = z.infer<typeof sourceReferenceSchema>;
@@ -117,3 +129,5 @@ export type CodeFixMission = Extract<Mission, { type: 'fix-the-code' }>;
 export type OrderingMission = Extract<Mission, { type: 'ordering' }>;
 export type CareerLevel = z.infer<typeof careerLevelSchema>;
 export type Topic = z.infer<typeof topicSchema>;
+export type DraftTopic = z.infer<typeof draftTopicSchema>;
+export type TopicContent = Topic | DraftTopic;

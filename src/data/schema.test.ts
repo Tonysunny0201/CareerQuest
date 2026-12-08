@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import exampleMission from './fixtures/example-mission.json';
-import { missionSchema, topicSchema } from './schema';
+import { draftTopicSchema, missionSchema, topicSchema } from './schema';
 
 const { replacements } = exampleMission;
 const base = {
@@ -74,6 +74,14 @@ describe('mission content', () => {
 });
 
 describe('topic content', () => {
+  it('requires an explicit draft marker and between one and three ranks for a draft', () => {
+    const draft = { ...topic, status: 'draft', levels: topic.levels.slice(0, 1) };
+    expect(draftTopicSchema.safeParse(draft).success).toBe(true);
+    expect(topicSchema.safeParse(draft).success).toBe(false);
+    expect(draftTopicSchema.safeParse({ ...draft, levels: [] }).success).toBe(false);
+    expect(draftTopicSchema.safeParse({ ...draft, levels: topic.levels }).success).toBe(false);
+  });
+
   it('accepts four ranks with distinct mission IDs', () => {
     expect(topicSchema.safeParse(topic).success).toBe(true);
   });

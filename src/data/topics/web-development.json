@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "status": "draft",
+  "id": "web-development",
+  "title": "Web Development",
+  "description": "Work through realistic web development tickets, starting with accessible forms and basic QA.",
+  "levels": [
+    {
+      "id": "intern",
+      "title": "Intern",
+      "summary": "Fix small HTML issues and verify your work before handing it back to the team.",
+      "missions": [
+        {
+          "id": "intern-email-label",
+          "type": "multiple-choice",
+          "title": "Give the email field a label",
+          "objective": "Associate a visible HTML label with a form control using matching for and id values.",
+          "ticket": {
+            "from": "Accessibility QA",
+            "subject": "Email field needs a persistent label",
+            "body": "The signup form uses a placeholder as the only prompt for <input id=\"signup-email\" name=\"email\">. The design requires a visible Email label that stays present while the user types."
+          },
+          "baseXp": 80,
+          "prompt": "Which change associates a visible Email label with the existing input?",
+          "options": [
+            {
+              "id": "match-id",
+              "text": "Add <label for=\"signup-email\">Email</label> before the input.",
+              "feedback": "The label's for value matches the input's id."
+            },
+            {
+              "id": "match-name",
+              "text": "Add <label for=\"email\">Email</label> before the input.",
+              "feedback": "The for value identifies a control by id. The existing id is signup-email."
+            },
+            {
+              "id": "placeholder",
+              "text": "Change the placeholder text to Email.",
+              "feedback": "A placeholder does not create the required visible label that stays present while typing."
+            }
+          ],
+          "correctOptionId": "match-id",
+          "hints": [
+            {
+              "id": "find-control",
+              "title": "Find the control",
+              "text": "Look at the input's id and name attributes. They have different values."
+            },
+            {
+              "id": "match-attribute",
+              "title": "Check the label",
+              "text": "An explicit label uses for to refer to the id of its control."
+            },
+            {
+              "id": "apply-label",
+              "title": "Choose the matching value",
+              "text": "Use for=\"signup-email\" and put the visible word Email inside the label."
+            }
+          ],
+          "explanation": "The visible label stays on the page as the user types. Its for value matches the id of the email input, so HTML associates the two elements.",
+          "sources": [
+            {
+              "title": "HTML Standard: the label element",
+              "url": "https://html.spec.whatwg.org/multipage/forms.html#the-label-element"
+            }
+          ]
+        },
+        {
+          "id": "intern-button-type",
+          "type": "fix-the-code",
+          "title": "Stop the preview from submitting",
+          "objective": "Choose the correct button type for an action that must not submit a form.",
+          "ticket": {
+            "from": "Design team",
+            "subject": "Preview button submits the signup form",
+            "body": "Our Preview button sits inside the signup form. Its click handler already opens a preview, but clicking it also submits the form. Fix the button markup so Preview only performs its existing click action."
+          },
+          "baseXp": 100,
+          "prompt": "Replace the marked opening tag. Keep a native button so keyboard activation still works.",
+          "language": "html",
+          "codeTemplate": "<form action=\"/signup\">\n  <input name=\"email\" aria-label=\"Email\" />\n  {{fix}}Preview</button>\n</form>",
+          "initialCode": "<button>",
+          "replacements": [
+            {
+              "id": "submit",
+              "text": "<button type=\"submit\">",
+              "feedback": "This explicitly makes the button submit the form; the unwanted submission remains."
+            },
+            {
+              "id": "button",
+              "text": "<button type=\"button\">",
+              "feedback": "This button has no default form-submission action and can keep its existing click handler."
+            },
+            {
+              "id": "reset",
+              "text": "<button type=\"reset\">",
+              "feedback": "This resets form controls, which is a different unwanted side effect."
+            }
+          ],
+          "correctReplacementId": "button",
+          "hints": [
+            {
+              "id": "inspect-context",
+              "title": "Inspect the context",
+              "text": "The click handler is already working. Look at the form surrounding the button and consider its default behavior."
+            },
+            {
+              "id": "check-type",
+              "title": "Check the button type",
+              "text": "For this ordinary button inside a form, omitting the type allows form submission. Compare the submit, reset and button values."
+            },
+            {
+              "id": "apply-fix",
+              "title": "Apply the correction",
+              "text": "Choose type=\"button\" to keep a clickable native button without the default submit or reset action."
+            }
+          ],
+          "explanation": "Use type=\"button\" for this non-submit action. It retains the native button's keyboard behavior while the existing click handler opens the preview.",
+          "sources": [
+            {
+              "title": "HTML Standard: the button element",
+              "url": "https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element"
+            }
+          ]
+        },
+        {
+          "id": "intern-keyboard-qa",
+          "type": "ordering",
+          "title": "Verify a keyboard focus fix",
+          "objective": "Record a baseline keyboard check, verify a proposed focus fix, and report the result.",
+          "ticket": {
+            "from": "QA lead",
+            "subject": "Verify focus visibility on the signup page",
+            "body": "A patch for missing keyboard focus indicators is ready in preview. Our handoff checklist requires a baseline from the unpatched build, the same check on the patched build, and a report comparing both results."
+          },
+          "baseXp": 90,
+          "prompt": "Put the three steps in the order required by the ticket.",
+          "steps": [
+            {
+              "id": "baseline",
+              "text": "On the unpatched build, use Tab through the signup controls and record where focus becomes hard to see."
+            },
+            {
+              "id": "verify",
+              "text": "Repeat the same keyboard path on the patched preview and record whether every focused control is visible."
+            },
+            {
+              "id": "report",
+              "text": "Send QA the before-and-after findings with the two build identifiers."
+            }
+          ],
+          "initialOrder": [
+            "report",
+            "baseline",
+            "verify"
+          ],
+          "correctOrder": [
+            "baseline",
+            "verify",
+            "report"
+          ],
+          "incorrectFeedback": "Collect the unpatched baseline first, repeat the same check on the patch, then report both results.",
+          "hints": [
+            {
+              "id": "dependencies",
+              "title": "Read the handoff",
+              "text": "The report needs evidence from two builds."
+            },
+            {
+              "id": "start-with-baseline",
+              "title": "Pick the first build",
+              "text": "QA wants the unpatched baseline before you check the patch."
+            },
+            {
+              "id": "send-last",
+              "title": "Finish the comparison",
+              "text": "Run the patched check next, then send the before-and-after report."
+            }
+          ],
+          "explanation": "Keeping the keyboard path the same makes the two checks comparable. The ticket requires the baseline before the patched check and the report after both.",
+          "sources": [
+            {
+              "title": "W3C WAI Easy Checks: keyboard access and visual focus",
+              "url": "https://www.w3.org/WAI/test-evaluate/preliminary/#keyboard"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
