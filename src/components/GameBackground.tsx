@@ -47,9 +47,9 @@ function BirdSprite({ motionStyle }: { motionStyle: CSSProperties }) {
       <svg className="background-wing-strip" data-animated="true" style={motionStyle} viewBox="0 0 48 8" focusable="false">
         {/* Four original 12×8 pixel frames; only the strip's transform changes. */}
         <path d="M1 1h2v2h2v2h2V3h2V1h2v4H9v2H3V5H1z" />
-        <path d="M13 3h4v2h2V3h4v2h-2v2h-6V5h-2z" />
-        <path d="M25 5h4V3h2v2h4v2h-4v1h-2V7h-4z" />
-        <path d="M37 3h4v2h2V3h4v2h-2v2h-6V5h-2z" />
+        <path d="M13 3h3v1h2v1h1V4h2V3h2v2h-2v1h-2v1h-2V6h-2V5h-2z" />
+        <path d="M25 5h2V3h2V1h2v2h2v2h2v2h-2V5h-2V3h-2v2h-2v2h-2z" />
+        <path d="M37 3h3v1h2v1h1V4h2V3h2v2h-2v1h-2v1h-2V6h-2V5h-2z" />
       </svg>
     </span>
   );

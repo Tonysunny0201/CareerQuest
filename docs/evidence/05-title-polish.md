@@ -43,3 +43,13 @@ No changes to docs/design/ or docs/evidence/04-design-build.md. They are used on
 - Prompt / approach (1–3 lines): Paint the sun over the clouds, clip the bird route clear of the sun and HUD, and enlarge the sprite while anchoring its boots to the brick seam.
 - Outcome (what changed, link to commit/PR): Included in `fix(title): separate bird flights and ground the larger player`. Lint, 56 tests and build passed. Browser measurements at six desktop, portrait and landscape sizes confirmed bird clearance and boot alignment.
 - What I'd do differently: Measure the grass-to-brick seam first to distinguish it from the top of the full ground layer.
+
+### 2026-12-08 — DESIGN / BUILD / TEST — Separate the sky into viewport lanes
+- Model used: [FILL IN]
+- Reasoning effort (low / medium / high): [FILL IN]
+- Why this model and effort for this task: [FILL IN]
+- Prompt / approach (1–3 lines): Use fixed vertical bounds for the HUD, sun, birds and clouds. Redraw the wing frames and add safe-area padding to the HUD.
+- Outcome (what changed, link to commit/PR): Included in `fix(title): separate sky lanes and inset the HUD`. Browser checks at 1280×800, 375×812 and 480×280 confirmed disjoint scenery bounds and a 16px badge inset without a device cutout. The lane regression test supplements existing animation-toggle and reduced-motion tests.
+- What I'd do differently: Check the full painted flight and cloud regions before treating an element's initial position as proof of separation.
+
+Verification passed with `npm run lint`, `npm run test` (57 tests) and `npm run build`.

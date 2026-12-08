@@ -379,3 +379,4 @@ Final scaffold checks: lint/type-check passed, 32 tests across 2 files passed, b
 - The mockups under docs/design/ and docs/evidence/04-design-build.md are protected reference/history for this task and remain unchanged. Current evidence is [05-title-polish.md](evidence/05-title-polish.md).
 
 - Follow-up: the sun paints above the cloud strips. The title clips bird flights below the HUD and ends them eight pixels before the sun. The larger player and the ground share a height reference so the planted boots meet the grass-and-brick seam.
+- The title now separates scenery vertically. The top 12% is reserved from scenery, the sun starts at 16% height and 14% from the left, birds cross at 24–34%, and cloud strips occupy 40–62%. Clipping enforces the moving layers' bounds even as they loop. The HUD adds 16px padding plus device safe-area insets.

@@ -30,10 +30,10 @@
 .background-flock { position: absolute; left: 0; display: flex; align-items: flex-start; gap: 10px; }
 .background-flock-0 { top: 18%; transform: translateX(28vw); }
 .background-flock-1 { top: 36%; transform: translateX(74vw); }
-.background-bird { display: block; width: 42px; height: 28px; overflow: hidden; }
+.background-bird { display: block; width: calc(var(--bird-height, 28px) * 1.5); height: var(--bird-height, 28px); overflow: hidden; }
 .background-bird:nth-child(2) { margin-top: -10px; }
 .background-bird:nth-child(3) { margin-top: 5px; }
-.background-wing-strip { width: 168px; height: 28px; max-width: none; fill: var(--scene-bird); }
+.background-wing-strip { width: 400%; height: 100%; max-width: none; fill: var(--scene-bird); }
 .background-ground { position: absolute; bottom: 0; width: 100%; height: var(--game-ground-height); }
 .background-earth { fill: var(--scene-earth); }
 .background-grass { fill: var(--scene-hill-near); }
@@ -54,7 +54,7 @@
 
 /* Identical adjacent tiles make the -50% reset seamless at every viewport size. */
 @keyframes scenery-drift { to { transform: translateX(-50%); } }
-@keyframes flock-flight { from { transform: translateX(-180px); } to { transform: translateX(var(--flock-exit, calc(100vw + 180px))); } }
+@keyframes flock-flight { from { transform: translateX(-180px); } to { transform: translateX(calc(100vw + 180px)); } }
 @keyframes wing-frames { to { transform: translateX(-100%); } }
 
 @media (prefers-reduced-motion: reduce) {

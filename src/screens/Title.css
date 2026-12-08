@@ -4,8 +4,13 @@
   --title-sky-height: clamp(40px, 12dvh, 100px);
   --title-floor-space: clamp(64px, 15dvh, 120px);
   --title-player-height: clamp(112px, 20dvh, 160px);
-  --title-sun-right: 8vw;
-  --title-sun-size: clamp(40px, 5vw, 68px);
+  --title-hud-end: 12dvh;
+  --title-sun-top: 16dvh;
+  --title-sun-size: min(68px, 7dvh);
+  --title-birds-top: 24dvh;
+  --title-birds-end: 34dvh;
+  --title-clouds-top: 40dvh;
+  --title-clouds-end: 62dvh;
   position: relative;
   height: 100dvh;
   overflow: hidden;
@@ -20,7 +25,17 @@
   padding: var(--title-inset) clamp(12px, 4vw, 48px) 0;
 }
 
-.title-hud { grid-row: 1; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.title-hud {
+  position: absolute;
+  inset: env(safe-area-inset-top, 0px) 0 auto;
+  height: max(44px, calc(var(--title-hud-end) - env(safe-area-inset-top, 0px)));
+  padding-left: calc(16px + env(safe-area-inset-left, 0px));
+  padding-right: calc(16px + env(safe-area-inset-right, 0px));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
 .title-player-badge { padding: 10px; border: 3px solid var(--color-ink); background: var(--color-night); font-size: 0.5625rem; white-space: nowrap; }
 .title-hud-controls { display: flex; gap: 8px; align-items: center; }
 .hud-icon-button { display: inline-flex; gap: 10px; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 8px; border: 3px solid var(--color-ink); background: var(--color-night); color: var(--color-text); cursor: pointer; }
@@ -54,19 +69,28 @@
 .title-status { min-height: 1.5em; color: var(--color-coin); font-size: 0.8125rem; line-height: 1.5; }
 .title-hero .pixel-button { min-width: 210px; }
 
-/* Clip the flight lane below the HUD and end each pass before the sun. */
+/* Clip moving artwork to separate viewport lanes, including during a loop reset. */
 .title-shell .background-flocks {
-  --flock-exit: calc(100vw - var(--title-sun-right) - var(--title-sun-size) - 8px);
-  top: calc(var(--title-inset) + var(--title-hud-height));
-  right: calc(var(--title-sun-right) + var(--title-sun-size) + 8px);
-  height: var(--title-sky-height);
+  --bird-height: min(28px, 6dvh);
+  top: var(--title-birds-top);
+  height: calc(var(--title-birds-end) - var(--title-birds-top));
   bottom: auto;
   overflow: hidden;
 }
-.title-shell .background-flock-0 { top: 12px; }
-.title-shell .background-flock-1 { top: 18px; transform: translateX(48vw); }
-.title-shell .background-far-clouds, .title-shell .background-near-clouds { top: calc(var(--title-inset) + var(--title-hud-height) + 8px); }
-.title-shell .background-sun { top: calc(var(--title-inset) + var(--title-hud-height) + 10px); right: var(--title-sun-right); width: var(--title-sun-size); }
+.title-shell .background-flock-0 { top: 1dvh; }
+.title-shell .background-flock-1 { top: 2dvh; }
+.title-shell .background-bird:nth-child(2) { margin-top: -1dvh; }
+.title-shell .background-bird:nth-child(3) { margin-top: 1dvh; }
+.title-shell :is(.background-far-clouds, .background-near-clouds) {
+  top: var(--title-clouds-top);
+  height: calc(var(--title-clouds-end) - var(--title-clouds-top));
+  overflow: hidden;
+}
+.title-shell .background-near-clouds {
+  top: calc(var(--title-clouds-top) + 6dvh);
+  height: calc(var(--title-clouds-end) - var(--title-clouds-top) - 6dvh);
+}
+.title-shell .background-sun { top: var(--title-sun-top); left: 14vw; right: auto; width: var(--title-sun-size); }
 
 @media (prefers-reduced-motion: no-preference) {
   .title-coins span { animation: coin-bob 2.4s ease-in-out infinite alternate; }

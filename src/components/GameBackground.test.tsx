@@ -1,9 +1,26 @@
+/// <reference types="node" />
+import { readFileSync } from 'node:fs';
 import { act, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GameBackground } from './GameBackground';
 import type { GameBackgroundProps } from './GameBackground';
 import { App } from '../App';
 import { GameProvider } from '../state/GameProvider';
+
+it('reserves disjoint viewport lanes for the title HUD, sun, birds and clouds', () => {
+  const titleCss = readFileSync('src/screens/Title.css', 'utf8');
+  const lane = (name: string) => Number(titleCss.match(new RegExp(`--title-${name}: (\\d+)dvh;`))?.[1]);
+  const hud = lane('hud-end');
+  const sun = lane('sun-top');
+  const birds = [lane('birds-top'), lane('birds-end')];
+  const clouds = [lane('clouds-top'), lane('clouds-end')];
+  const sunMaxHeight = Number(titleCss.match(/--title-sun-size: min\(\d+px, (\d+)dvh\);/)?.[1]);
+
+  expect([hud, sun, ...birds, ...clouds]).toEqual([12, 16, 24, 34, 40, 62]);
+  expect(hud).toBeLessThan(sun);
+  expect(sun + sunMaxHeight).toBeLessThan(birds[0]);
+  expect(birds[1]).toBeLessThan(clouds[0]);
+});
 
 let reduced: boolean;
 let mediaEvents: EventTarget;
