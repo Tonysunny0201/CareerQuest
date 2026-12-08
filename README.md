@@ -2,7 +2,7 @@
 
 A retro pixel-art browser game in development for learning Web Development through workplace missions and career promotions.
 
-Status: foundation scaffold. Gameplay, mission renderers, persistence and deployment are later milestones; the title screen is a placeholder.
+Status: playable title preview. Gameplay, mission renderers, saved runs and deployment are later milestones.
 
 - [Scope, architecture, proposed schema and build milestones](docs/decisions.md)
 - [Repository instructions](AGENTS.md)
@@ -27,9 +27,9 @@ npm run preview
 
 Topic content is validated with Zod. The example mission lives in src/data/fixtures/ until a complete four-rank topic is ready. Saves will use a simple versioned localStorage adapter with try/catch and a Start new run fallback; Zod is reserved for content.
 
-The title uses one main panel in a single viewport, with original pixel scenery inspired by the Stitch references in docs/design/. The player stands on the ground with a gentle idle, coins bob subtly, and larger birds fly in a separate sky lane above the panel. **Press Start** currently acknowledges the action inside the panel; mission selection remains a later milestone.
+The title fits in one viewport. The Stitch-inspired orange banner shows the career path above a separate Press Start panel. The HUD shows a placeholder score and top rank. Three decorative ground blocks stand beside the idle player, and birds fly above the banner. **Press Start** acknowledges activation in the start panel while mission selection is in development.
 
-Open the **Display settings** gear icon beside the sound toggle to change **Animated background**. The dialog supports Tab wrapping, Escape and focus return. The animation choice is remembered locally and also controls the player/coin motion. System reduced motion always shows a still scene, and hidden tabs pause motion. Sound defaults off; the HUD toggle holds a session preference for upcoming sound effects.
+Open the **Display settings** gear icon beside the sound toggle to change **Animated background**. The dialog supports Tab wrapping, Escape and focus return. The animation choice is remembered locally and also controls the player idle. System reduced motion always shows a still scene, and hidden tabs pause motion. Sound defaults off. The HUD toggle holds a session preference for upcoming sound effects.
 
 Reuse the scene at the app/screen root:
 

@@ -22,8 +22,9 @@ export function Title({ started, onStart, soundEnabled, onSoundToggle, settings,
   return (
     <main className="title-screen">
       <header className="title-hud">
-        <span className="title-player-badge pixel-label">PLAYER 01</span>
+        <span className="title-hud-badge pixel-label"><span>1P</span> 000000</span>
         <div className="title-hud-controls">
+          <span className="title-hud-badge title-rank-badge pixel-label"><span>TOP RANK</span> SENIOR DEV</span>
           <button className="hud-icon-button sound-toggle" type="button" aria-label="Sound" aria-pressed={soundEnabled} onClick={onSoundToggle} title={soundEnabled ? 'Mute sound' : 'Enable sound'}>
             <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
               <path d="M1 6h3l4-4v12l-4-4H1z" />
@@ -35,16 +36,23 @@ export function Title({ started, onStart, soundEnabled, onSoundToggle, settings,
         </div>
       </header>
       <section className="title-hero" aria-labelledby="game-title">
-        <p className="pixel-label title-eyebrow">8-BIT CAREER ADVENTURE</p>
-        <h1 id="game-title">Career<span>Quest</span></h1>
-        <p className="title-description">Small missions. Real skills. Your next level.</p>
-        <div className="title-coins" aria-hidden="true">
-          {[0, 1, 2].map((coin) => <span key={coin} data-title-animated="true" style={motionStyle} />)}
+        <div className="title-banner">
+          <p className="pixel-label title-eyebrow">8-BIT ENGINEERING SIM</p>
+          <h1 id="game-title">CareerQuest</h1>
+          <p className="title-ranks">Intern → Junior → Mid → Senior Developer</p>
         </div>
-        <PixelButton onClick={onStart}>Press Start</PixelButton>
-        <p className="title-status" role="status">{started ? 'Mission selection is coming next.' : 'Click or press Enter'}</p>
+        <div className="title-start-panel">
+          <p className="title-description">Small missions. Real skills. Your next level.</p>
+          <PixelButton onClick={onStart}>Press Start</PixelButton>
+          <p className="title-status pixel-label" role="status">{started ? 'Mission selection is coming next.' : 'Click or press Enter'}</p>
+        </div>
       </section>
       <PixelPlayer motionStyle={motionStyle} />
+      <div className="title-ground-blocks pixel-label" aria-hidden="true">
+        <span>{'</>'}</span>
+        <span>?</span>
+        <span>XP</span>
+      </div>
     </main>
   );
 }

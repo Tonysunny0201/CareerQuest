@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, it } from 'vitest';
 import { App } from './App';
@@ -6,12 +6,24 @@ import { GameProvider } from './state/GameProvider';
 
 beforeEach(() => localStorage.clear());
 
-it('keeps one main panel and acknowledges Press Start without adding another panel', async () => {
+it('shows the title banner, separate start panel and HUD scores, and accepts Enter', async () => {
   const user = userEvent.setup();
   render(<GameProvider><App /></GameProvider>);
-  expect(screen.getByRole('heading', { level: 1, name: 'CareerQuest' })).toBeVisible();
-  expect(screen.queryByText('Your adventure starts here')).not.toBeInTheDocument();
-  expect(screen.queryByText('LEARN · BUILD · LEVEL UP')).not.toBeInTheDocument();
+  const banner = screen.getByRole('heading', { level: 1, name: /careerquest/i }).closest('.title-banner');
+  const start = screen.getByRole('button', { name: /press start/i });
+  const panel = start.closest('.title-start-panel');
+  expect(banner).toBeVisible();
+  expect(banner?.nextElementSibling).toBe(panel);
+  expect(banner).toHaveTextContent('8-BIT ENGINEERING SIM');
+  expect(banner).toHaveTextContent('Intern → Junior → Mid → Senior Developer');
+  expect(panel).toHaveTextContent('Small missions. Real skills. Your next level.');
+  expect(screen.getByRole('status')).toHaveTextContent('Click or press Enter');
+  expect(screen.getByText('1P').parentElement).toHaveTextContent('1P 000000');
+  expect(screen.getByText('TOP RANK').parentElement).toHaveTextContent('TOP RANK SENIOR DEV');
+  const blocks = screen.getByText('</>').parentElement!;
+  expect(blocks).toHaveAttribute('aria-hidden', 'true');
+  expect(within(blocks).getByText('?')).toBeVisible();
+  expect(within(blocks).getByText('XP')).toBeVisible();
   await user.tab();
   expect(screen.getByRole('button', { name: 'Sound' })).toHaveFocus();
   await user.tab();

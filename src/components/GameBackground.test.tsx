@@ -16,7 +16,7 @@ it('reserves disjoint viewport lanes for the title HUD, sun, birds and clouds', 
   const clouds = [lane('clouds-top'), lane('clouds-end')];
   const sunMaxHeight = Number(titleCss.match(/--title-sun-size: min\(\d+px, (\d+)dvh\);/)?.[1]);
 
-  expect([hud, sun, ...birds, ...clouds]).toEqual([12, 16, 24, 34, 40, 62]);
+  expect([hud, sun, ...birds, ...clouds]).toEqual([12, 16, 24, 32, 40, 62]);
   expect(hud).toBeLessThan(sun);
   expect(sun + sunMaxHeight).toBeLessThan(birds[0]);
   expect(birds[1]).toBeLessThan(clouds[0]);
@@ -46,12 +46,12 @@ const themes = ['day', 'afternoon', 'sunset', 'night'] as const;
 const cases: GameBackgroundProps[] = variants.flatMap((variant) => themes.map((theme) => ({ variant, theme })));
 
 describe('GameBackground', () => {
-  it('also stops the title coins and player for reduced motion and hidden tabs', () => {
+  it('also stops the title player for reduced motion and hidden tabs', () => {
     localStorage.clear();
     const visibility = vi.spyOn(document, 'visibilityState', 'get');
     const { container } = render(<GameProvider><App /></GameProvider>);
     const decorations = container.querySelectorAll('[data-title-animated]');
-    expect(decorations).toHaveLength(4);
+    expect(decorations).toHaveLength(1);
     expect(container.querySelector('.pixel-player')).toHaveAttribute('aria-hidden', 'true');
     const boots = container.querySelector('.pixel-player .player-boots');
     expect(boots).toBeInTheDocument();

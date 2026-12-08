@@ -53,3 +53,11 @@ No changes to docs/design/ or docs/evidence/04-design-build.md. They are used on
 - What I'd do differently: Check the full painted flight and cloud regions before treating an element's initial position as proof of separation.
 
 Verification passed with `npm run lint`, `npm run test` (57 tests) and `npm run build`.
+
+### 2026-12-08 — DESIGN / BUILD / TEST — Match the Stitch title composition
+- Model used: [FILL IN]
+- Reasoning effort (low / medium / high): [FILL IN]
+- Why this model and effort for this task: [FILL IN]
+- Prompt / approach (1–3 lines): Build the orange banner, separate start panel, placeholder HUD badges and three ground blocks. Raise the bottom of the bird lane and fit the foreground to portrait and short landscape screens.
+- Outcome (what changed, link to commit/PR): Included in `feat(title): match the Stitch banner and start panel`. Lint, all 57 tests and build passed. Browser checks at 1440×900, 375×812, 280×480 and 480×280 confirmed no page overflow, at least 8px of bird clearance and exact alignment between the ground blocks and player boots.
+- What I'd do differently: Start the layout checks with the shortest landscape size to catch copy wrapping before refining the desktop composition.
