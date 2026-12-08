@@ -1,0 +1,61 @@
+.game-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  image-rendering: pixelated;
+  background: var(--scene-sky-low);
+}
+
+.game-background svg { display: block; shape-rendering: crispEdges; image-rendering: pixelated; }
+.background-sky { position: absolute; inset: 0; background: var(--scene-sky-low); }
+.background-sky::before, .background-sky::after { content: ''; position: absolute; left: 0; right: 0; }
+.background-sky::before { top: 0; height: 32%; background: var(--scene-sky-high); }
+.background-sky::after { top: 32%; height: 34%; background: var(--scene-sky-mid); }
+.background-sun { position: absolute; top: 8%; right: 12%; width: clamp(40px, 5vw, 68px); fill: var(--scene-sun); stroke: var(--scene-outline); stroke-width: 1; }
+.background-sun-core { fill: var(--scene-sun-core); stroke: none; }
+.background-strip { position: absolute; left: 0; width: 100%; }
+.background-track { display: flex; width: 200%; height: 100%; }
+.background-track svg { flex: 0 0 50%; width: 50%; height: 100%; overflow: visible; }
+.background-far-clouds { top: 4%; height: 30%; fill: var(--scene-cloud-far); }
+.background-near-clouds { top: 9%; height: 34%; fill: var(--scene-cloud-near); }
+.background-far-clouds path, .background-near-clouds path { stroke: var(--scene-outline); stroke-width: 3; }
+.background-far-hills { bottom: 44px; height: 20%; fill: var(--scene-hill-far); }
+.background-near-hills { bottom: 44px; height: 14%; fill: var(--scene-hill-near); }
+.background-far-hills path, .background-near-hills path { stroke: var(--scene-outline); stroke-width: 3; }
+.background-flocks { position: absolute; inset: 0; }
+.background-flock { position: absolute; left: 0; display: flex; align-items: flex-start; gap: 10px; }
+.background-flock-0 { top: 18%; transform: translateX(28vw); }
+.background-flock-1 { top: 36%; transform: translateX(74vw); }
+.background-bird { display: block; width: 24px; height: 16px; overflow: hidden; }
+.background-bird:nth-child(2) { margin-top: -10px; }
+.background-bird:nth-child(3) { margin-top: 5px; }
+.background-wing-strip { width: 96px; height: 16px; max-width: none; fill: var(--scene-bird); }
+.background-ground { position: absolute; bottom: 0; width: 100%; height: 48px; }
+.background-earth { fill: var(--scene-earth); }
+.background-grass { fill: var(--scene-hill-near); }
+.background-bricks { fill: none; stroke: var(--scene-outline); stroke-width: 3; }
+
+/* Enable motion progressively. The inline gate also disables it immediately in React. */
+@media (prefers-reduced-motion: no-preference) {
+  .background-far-clouds .background-track { animation: scenery-drift 150s linear infinite; animation-delay: -35s; }
+  .background-near-clouds .background-track { animation: scenery-drift 85s linear infinite; animation-delay: -23s; }
+  .background-far-hills .background-track { animation: scenery-drift 320s linear infinite; animation-delay: -50s; }
+  .background-near-hills .background-track { animation: scenery-drift 200s linear infinite; animation-delay: -20s; }
+  .background-flock-0 { animation: flock-flight 42s linear infinite; animation-delay: -13s; }
+  .background-flock-1 { animation: flock-flight 59s linear infinite; animation-delay: -38s; }
+  .background-wing-strip { animation: wing-frames 720ms steps(4, end) infinite; }
+  .background-bird:nth-child(2) .background-wing-strip { animation-delay: -240ms; }
+  .background-bird:nth-child(3) .background-wing-strip { animation-delay: -480ms; }
+}
+
+/* Identical adjacent tiles make the -50% reset seamless at every viewport size. */
+@keyframes scenery-drift { to { transform: translateX(-50%); } }
+@keyframes flock-flight { from { transform: translateX(-120px); } to { transform: translateX(calc(100vw + 120px)); } }
+@keyframes wing-frames { to { transform: translateX(-100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .game-background [data-animated] { animation: none !important; }
+}

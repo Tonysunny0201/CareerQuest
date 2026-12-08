@@ -12,3 +12,58 @@
   --color-ink: #111a28;
   --color-focus: #85e4ff;
 }
+
+/* Scene palettes live here so foreground colors stay stable across every time of day. */
+.game-background {
+  --scene-sky-high: #3675cf;
+  --scene-sky-mid: #4a87e8;
+  --scene-sky-low: #81aff5;
+  --scene-sun: #ffdb32;
+  --scene-sun-core: #fff08b;
+  --scene-cloud-far: #cedff8;
+  --scene-cloud-near: #ffffff;
+  --scene-hill-far: #83eaa0;
+  --scene-hill-near: #31a967;
+  --scene-earth: #cc5726;
+  --scene-outline: #14213b;
+  --scene-bird: #14213b;
+}
+
+.game-background[data-theme='afternoon'] {
+  --scene-sky-high: #4670b5;
+  --scene-sky-mid: #7199cc;
+  --scene-sky-low: #d9bf91;
+  --scene-sun: #ffcf68;
+  --scene-sun-core: #ffedb5;
+  --scene-cloud-far: #d8cbd6;
+  --scene-cloud-near: #fff0d6;
+  --scene-hill-far: #a7bd78;
+  --scene-hill-near: #618b55;
+  --scene-earth: #ac613e;
+}
+
+.game-background[data-theme='sunset'] {
+  --scene-sky-high: #654c8a;
+  --scene-sky-mid: #bb6c8b;
+  --scene-sky-low: #edaa83;
+  --scene-sun: #ffb35b;
+  --scene-sun-core: #ffdd97;
+  --scene-cloud-far: #bc8fa7;
+  --scene-cloud-near: #f4c3b6;
+  --scene-hill-far: #8b7d98;
+  --scene-hill-near: #52486b;
+  --scene-earth: #75475a;
+}
+
+.game-background[data-theme='night'] {
+  --scene-sky-high: #131a39;
+  --scene-sky-mid: #212f52;
+  --scene-sky-low: #3b5371;
+  --scene-sun: #f2edc8;
+  --scene-cloud-far: #475a78;
+  --scene-cloud-near: #7a90ab;
+  --scene-hill-far: #314b64;
+  --scene-hill-near: #203545;
+  --scene-earth: #393043;
+  --scene-bird: #c2d3e2;
+}
