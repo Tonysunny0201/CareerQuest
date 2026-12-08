@@ -1,4 +1,5 @@
-.pixel-player { position: absolute; bottom: 48px; left: clamp(20px, 13vw, 180px); width: 60px; height: 80px; image-rendering: pixelated; shape-rendering: crispEdges; pointer-events: none; }
+/* The grass cap fills the first 6 of the ground's 48 SVG units. */
+.pixel-player { position: absolute; bottom: calc(var(--game-ground-height) * 42 / 48); left: clamp(16px, 5vw, 80px); height: var(--title-player-height); width: auto; image-rendering: pixelated; shape-rendering: crispEdges; pointer-events: none; }
 .player-outline, .player-hair, .player-glasses { fill: var(--player-ink); }
 .player-backpack { fill: var(--player-pack); }
 .player-skin { fill: var(--player-skin); }
@@ -11,7 +12,3 @@
   .pixel-player-body { animation: player-idle 2.8s steps(2, end) infinite alternate; }
 }
 @keyframes player-idle { to { transform: translateY(-0.4px); } }
-
-@media (max-width: 480px), (max-height: 600px) {
-  .pixel-player { width: 42px; height: 56px; }
-}

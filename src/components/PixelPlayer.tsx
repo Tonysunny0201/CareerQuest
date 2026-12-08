@@ -16,7 +16,7 @@ export function PixelPlayer({ motionStyle }: { motionStyle: CSSProperties }) {
       </g>
       {/* Feet stay planted while the head and jacket breathe by one screen pixel. */}
       <path className="player-trousers" d="M8 24h9v6h-4v-4h-1v4H8z" />
-      <path className="player-outline" d="M6 30h6v2H6z M13 30h6v2h-6z" />
+      <path className="player-boots player-outline" d="M6 30h6v2H6z M13 30h6v2h-6z" />
     </svg>
   );
 }

@@ -1,6 +1,8 @@
 @import '@fontsource/press-start-2p/latin-400.css';
 @import './palette.css';
 
+:root { --game-ground-height: 48px; }
+
 * { box-sizing: border-box; }
 
 body {

@@ -36,6 +36,9 @@ describe('GameBackground', () => {
     const decorations = container.querySelectorAll('[data-title-animated]');
     expect(decorations).toHaveLength(4);
     expect(container.querySelector('.pixel-player')).toHaveAttribute('aria-hidden', 'true');
+    const boots = container.querySelector('.pixel-player .player-boots');
+    expect(boots).toBeInTheDocument();
+    expect(boots?.closest('[data-title-animated]')).toBeNull();
     act(() => { reduced = true; mediaEvents.dispatchEvent(new Event('change')); });
     decorations.forEach((node) => expect(node).toHaveStyle({ animationName: 'none' }));
     act(() => { reduced = false; mediaEvents.dispatchEvent(new Event('change')); });

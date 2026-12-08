@@ -35,3 +35,11 @@
 ## Protected references
 
 No changes to docs/design/ or docs/evidence/04-design-build.md. They are used only as visual reference and prior evidence.
+
+### 2026-12-08 — DESIGN / BUILD / TEST — Separate title scenery and ground the larger player
+- Model used: gpt-6.2-sol
+- Reasoning effort (low / medium / high): [FILL IN]
+- Why this model and effort for this task: [FILL IN]
+- Prompt / approach (1–3 lines): Paint the sun over the clouds, clip the bird route clear of the sun and HUD, and enlarge the sprite while anchoring its boots to the brick seam.
+- Outcome (what changed, link to commit/PR): Included in `fix(title): separate bird flights and ground the larger player`. Lint, 56 tests and build passed. Browser measurements at six desktop, portrait and landscape sizes confirmed bird clearance and boot alignment.
+- What I'd do differently: Measure the grass-to-brick seam first to distinguish it from the top of the full ground layer.
