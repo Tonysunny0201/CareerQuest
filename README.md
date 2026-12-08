@@ -26,3 +26,13 @@ npm run preview
 `lint` includes ESLint and TypeScript checking. `test` runs Vitest once; `test:watch` is available for development. Vite writes the production bundle to dist/. The pixel font is self-hosted through Fontsource; no remote font request is needed.
 
 Topic content is validated with Zod. The example mission lives in src/data/fixtures/ until a complete four-rank topic is ready. Saves will use a simple versioned localStorage adapter with try/catch and a Start new run fallback; Zod is reserved for content.
+
+The title now uses an original pixel-art parallax background inspired by the Stitch references in docs/design/. Open **Display settings → Animated background** to switch it off; the choice is remembered locally. System reduced motion always shows a still scene, and hidden tabs pause motion.
+
+Reuse the scene at the app/screen root:
+
+```tsx
+<GameBackground variant="full" theme="day" animated={animatedBackground} />
+```
+
+Use `full` for title/map/level-up and `calm` for missions/difficulty (fewer clouds, no birds). Themes are `day`, `afternoon`, `sunset` and `night`; future rank logic supplies the theme. Place screen content above the fixed backdrop (`position: relative; z-index: 1`) and keep text on opaque panels.
