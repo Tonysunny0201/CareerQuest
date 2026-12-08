@@ -8,19 +8,22 @@ import { Title } from './screens/Title';
 export function App() {
   const { state, dispatch } = useGame();
   const [animated, setAnimated] = useState(loadAnimatedBackground);
+  const [soundEnabled, setSoundEnabled] = useState(false);
   function changeAnimation(enabled: boolean) {
     setAnimated(enabled);
     saveAnimatedBackground(enabled);
   }
 
   return (
-    <>
+    <div className="title-shell">
       <GameBackground variant="full" theme="day" animated={animated} />
       <Title
-        previewOpen={state.screen === 'preview'}
-        onPreview={() => dispatch({ type: 'navigate', screen: state.screen === 'title' ? 'preview' : 'title' })}
+        started={state.screen === 'preview'}
+        onStart={() => dispatch({ type: 'navigate', screen: 'preview' })}
+        soundEnabled={soundEnabled}
+        onSoundToggle={() => setSoundEnabled((enabled) => !enabled)}
         settings={<BackgroundSettings animated={animated} onAnimatedChange={changeAnimation} />}
       />
-    </>
+    </div>
   );
 }

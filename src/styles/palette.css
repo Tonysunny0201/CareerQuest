@@ -11,6 +11,7 @@
   --color-ground: #b87a52;
   --color-ink: #111a28;
   --color-focus: #85e4ff;
+  --color-backdrop: #10182cbf;
 }
 
 /* Scene palettes live here so foreground colors stay stable across every time of day. */

@@ -1,0 +1,19 @@
+.background-settings-dialog {
+  position: fixed;
+  inset: 76px 16px auto auto;
+  width: min(360px, calc(100vw - 32px));
+  max-height: calc(100dvh - 96px);
+  margin: 0;
+  padding: 16px;
+  overflow: auto;
+  border: 3px solid var(--color-border);
+  background: var(--color-night);
+  color: var(--color-text);
+  box-shadow: 6px 6px 0 var(--color-ink);
+}
+.background-settings-dialog::backdrop { background: var(--color-backdrop); }
+.background-settings-heading { display: flex; gap: 12px; justify-content: space-between; align-items: center; }
+.background-settings-heading h2 { margin: 0; font-size: 0.6875rem; }
+.background-setting-toggle { display: flex; gap: 12px; align-items: center; min-height: 48px; margin-top: 12px; cursor: pointer; }
+.background-setting-toggle input { width: 20px; height: 20px; flex-shrink: 0; accent-color: var(--color-coin); }
+.background-settings-dialog p { margin: 12px 0 0; color: var(--color-muted); font-size: 0.875rem; }
