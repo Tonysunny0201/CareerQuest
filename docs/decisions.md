@@ -103,9 +103,11 @@ README.md
 
 Folders are a proposal, not scaffolding created now. Keep JSON narrative, objectives, options, explanations and hint text out of components. Keep pixel coordinates/presentation separate from learning content; derive map layout from mission order.
 
-## 6. Proposed TypeScript content contract (documentation only)
+## 6. TypeScript content contract
 
 Array order defines career, mission, hint and step order. IDs are stable strings, unique within their enclosing scope (mission IDs unique across a topic). References in correct answers must resolve to declared IDs. Tuples express the four-rank v1 product contract while rank names and content remain data.
+
+During authoring, an explicit `status: 'draft'` permits one to three leading levels. The unmarked `Topic` contract below still requires four. The initial Web Development draft has three Intern missions, one of each type. Intermediate and Advanced report unavailable placement until those ranks have content. Clearing the final authored draft level reports content pending. Full career completion requires clearing Senior in a four-rank topic.
 
 ```ts
 type Difficulty = 'beginner' | 'intermediate' | 'advanced';
@@ -381,3 +383,10 @@ Final scaffold checks: lint/type-check passed, 32 tests across 2 files passed, b
 - Follow-up: the sun paints above the cloud strips. The title clips bird flights below the HUD and ends them eight pixels before the sun. The larger player and the ground share a height reference so the planted boots meet the grass-and-brick seam.
 - The title now separates scenery vertically. The top 12% is reserved from scenery, the sun starts at 16% height and 14% from the left, birds cross at 24–34%, and cloud strips occupy 40–62%. Clipping enforces the moving layers' bounds even as they loop. The HUD adds 16px padding plus device safe-area insets.
 - Final Stitch composition adds an orange title banner with the career path, a dark start panel and placeholder score and top-rank badges. Three decorative blocks beside the player replace the floating title coins. The bird lane ends at 32% of the viewport, with at least 8px clearance above the banner. Short landscape puts the player and blocks in a side gutter.
+
+## 14. Game engine — 2026-12-08 — BUILD
+
+- Vite discovers topic JSON as raw text so the loader can report syntax and Zod errors with a filename and field path. Topic IDs must also be unique across files. If any file fails, the result contains errors for the caller to resolve before presenting the catalog.
+- The run engine derives placement, bypassed ranks, the next mission, the current rank and total XP from the authored order and completion records. Completed missions can be replayed without changing their original award or timestamp.
+- Hint previews expose the next hint ID and its actual XP cost before revealing the text. Revealing by that ID makes duplicate requests idempotent. The potential award stops decreasing at the XP floor, and replay hints leave previously awarded XP intact.
+- Topic loading and run rules are ready for screen integration. At this stage the tests exercise both through the Vite/Vitest toolchain. See [engine evidence](evidence/06-engine.md).

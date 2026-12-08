@@ -25,7 +25,7 @@ npm run preview
 
 `lint` includes ESLint and TypeScript checking. `test` runs Vitest once; `test:watch` is available for development. Vite writes the production bundle to dist/. The pixel font is self-hosted through Fontsource; no remote font request is needed.
 
-Topic content is validated with Zod. The example mission lives in src/data/fixtures/ until a complete four-rank topic is ready. Saves will use a simple versioned localStorage adapter with try/catch and a Start new run fallback; Zod is reserved for content.
+The BUILD milestone adds the three Intern missions and pure placement, hint, scoring and promotion rules. The topic loader discovers JSON files and reports invalid content by filename and field. The Intern-only draft supports Beginner placement. The title preview remains the browser entry point while mission screens and saved runs are in development. See [engine evidence](docs/evidence/06-engine.md).
 
 The title fits in one viewport. The Stitch-inspired orange banner shows the career path above a separate Press Start panel. The HUD shows a placeholder score and top rank. Three decorative ground blocks stand beside the idle player, and birds fly above the banner. **Press Start** acknowledges activation in the start panel while mission selection is in development.
 
