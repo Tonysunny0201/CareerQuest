@@ -314,7 +314,7 @@ Tasks 1–2 are the planning baseline. Scaffolding is now authorized; full game 
 - [ ] Coin/block pop when a mission completes (Weeks 2–3).
 - [ ] End-of-level flag when a rank is cleared (Weeks 2–3).
 - [ ] Level-up fanfare screen with a visible promotion message (Weeks 2–3).
-- [ ] Animated title screen, with a static reduced-motion alternative (Weeks 2–3; scaffold starts with a placeholder).
+- [x] Animated title screen with a static reduced-motion alternative (background, idle player and coins; mission selection remains a placeholder).
 - [ ] Original/licensed sound effects in Weeks 2–3, muted by default with an explicit toggle; all feedback also works silently.
 
 All movement respects reduced motion. These are planned game features, not required for the title placeholder scaffold.
@@ -366,3 +366,14 @@ Final scaffold checks: lint/type-check passed, 32 tests across 2 files passed, b
 - Display settings exposes a labeled native checkbox. Its version-1 preference is stored separately under `careerquest:display-settings` using try/catch and minimal shape checks; blocked storage falls back to session-only changes. This does not implement or alter run/progress persistence and does not use Zod.
 - Title HUD, hero, footer, settings and preview text use opaque dark surfaces. Measured muted paragraph contrast on the hero is 10.85:1 and remains the same for all scene themes. The scene is aria-hidden, not focusable and ignores pointer input.
 - Tests cover all eight variant/theme combinations, reduced-motion changes, the explicit off setting, hidden/visible transitions, listener cleanup, saved settings and storage errors. See [Design/Build evidence](evidence/04-design-build.md) for final check results.
+
+## 13. Title polish — 2026-12-08 — DESIGN / BUILD / TEST
+
+- Replace the earlier stacked title/preview/footer layout with one opaque panel containing the logo, tagline, coins, Press Start and a short status line. Press Start acknowledges activation inside that same panel until mission selection is implemented; it does not create another panel.
+- The title shell and screen use `100dvh`, with grid rows for the HUD, a reserved bird lane, the main panel and the ground area. Responsive height rules compact the panel; very short landscape layouts use two columns and a side gutter for the player. Containment is scoped to the title rather than disabling scrolling globally for future screens.
+- Hills/brick ground remain fixed to the viewport bottom. Sky bands use explicit `dvh` heights/offsets. Clouds start below the HUD and the sun has its own offset below the badges. Birds are 42×28 pixels (1.75× their previous size), clipped to the reserved sky lane so they cannot cross main-panel text.
+- Display settings is a 44px gear button beside a real, muted-by-default sound preference toggle. The sound preference is session-only and is ready for later effects; no sound assets are introduced here.
+- Use a small native modal dialog for the saved Animated background setting, with a labeled heading, close control, explicit Tab/Shift+Tab wrapping, Escape cancellation and focus return to its trigger. The page stays one viewport; unusually short dialogs may scroll internally. jsdom uses a minimal open/close adapter; real browser checks cover native modal behavior.
+- Add an original glasses/backpack/teal-jacket pixel player. Its boots stay planted; its upper body breathes by roughly one screen pixel. Coins bob ±2px. Both use transform-only CSS, honor the saved animation setting and reduced motion, and pause in hidden tabs through the existing hook. No dependencies added.
+- Browser checks at 1280×800, 375×812, 320×568, 667×375, 568×280 and 480×280 found page dimensions equal to viewport dimensions, safe HUD/cloud/sun spacing and a bird lane above the panel. Short landscape uses a separate player gutter. New tests cover the single panel, start acknowledgment, sound preference, modal keyboard/focus behavior and decoration motion gates.
+- The mockups under docs/design/ and docs/evidence/04-design-build.md are protected reference/history for this task and remain unchanged. Current evidence is [05-title-polish.md](evidence/05-title-polish.md).

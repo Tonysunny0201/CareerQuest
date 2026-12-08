@@ -27,7 +27,9 @@ npm run preview
 
 Topic content is validated with Zod. The example mission lives in src/data/fixtures/ until a complete four-rank topic is ready. Saves will use a simple versioned localStorage adapter with try/catch and a Start new run fallback; Zod is reserved for content.
 
-The title now uses an original pixel-art parallax background inspired by the Stitch references in docs/design/. Open **Display settings → Animated background** to switch it off; the choice is remembered locally. System reduced motion always shows a still scene, and hidden tabs pause motion.
+The title uses one main panel in a single viewport, with original pixel scenery inspired by the Stitch references in docs/design/. The player stands on the ground with a gentle idle, coins bob subtly, and larger birds fly in a separate sky lane above the panel. **Press Start** currently acknowledges the action inside the panel; mission selection remains a later milestone.
+
+Open the **Display settings** gear icon beside the sound toggle to change **Animated background**. The dialog supports Tab wrapping, Escape and focus return. The animation choice is remembered locally and also controls the player/coin motion. System reduced motion always shows a still scene, and hidden tabs pause motion. Sound defaults off; the HUD toggle holds a session preference for upcoming sound effects.
 
 Reuse the scene at the app/screen root:
 
