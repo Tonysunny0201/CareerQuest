@@ -2,6 +2,8 @@ import { act, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GameBackground } from './GameBackground';
 import type { GameBackgroundProps } from './GameBackground';
+import { App } from '../App';
+import { GameProvider } from '../state/GameProvider';
 
 let reduced: boolean;
 let mediaEvents: EventTarget;
@@ -27,6 +29,22 @@ const themes = ['day', 'afternoon', 'sunset', 'night'] as const;
 const cases: GameBackgroundProps[] = variants.flatMap((variant) => themes.map((theme) => ({ variant, theme })));
 
 describe('GameBackground', () => {
+  it('also stops the title coins and player for reduced motion and hidden tabs', () => {
+    localStorage.clear();
+    const visibility = vi.spyOn(document, 'visibilityState', 'get');
+    const { container } = render(<GameProvider><App /></GameProvider>);
+    const decorations = container.querySelectorAll('[data-title-animated]');
+    expect(decorations).toHaveLength(4);
+    expect(container.querySelector('.pixel-player')).toHaveAttribute('aria-hidden', 'true');
+    act(() => { reduced = true; mediaEvents.dispatchEvent(new Event('change')); });
+    decorations.forEach((node) => expect(node).toHaveStyle({ animationName: 'none' }));
+    act(() => { reduced = false; mediaEvents.dispatchEvent(new Event('change')); });
+    act(() => { visibility.mockReturnValue('hidden'); document.dispatchEvent(new Event('visibilitychange')); });
+    decorations.forEach((node) => expect(node).toHaveStyle({ animationPlayState: 'paused' }));
+    act(() => { visibility.mockReturnValue('visible'); document.dispatchEvent(new Event('visibilitychange')); });
+    decorations.forEach((node) => expect(node).toHaveStyle({ animationPlayState: 'running' }));
+  });
+
   it.each(cases)('renders $variant / $theme as decorative scenery in the correct layer order', (props) => {
     const { container } = render(<GameBackground {...props} />);
     const scene = container.firstElementChild;

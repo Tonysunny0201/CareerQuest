@@ -18,6 +18,7 @@ export function App() {
     <div className="title-shell">
       <GameBackground variant="full" theme="day" animated={animated} />
       <Title
+        animated={animated}
         started={state.screen === 'preview'}
         onStart={() => dispatch({ type: 'navigate', screen: 'preview' })}
         soundEnabled={soundEnabled}

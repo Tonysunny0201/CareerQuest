@@ -1,5 +1,7 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { PixelButton } from '../components/PixelButton';
+import { PixelPlayer } from '../components/PixelPlayer';
+import { useBackgroundMotion } from '../hooks/useBackgroundMotion';
 import './Title.css';
 
 interface TitleProps {
@@ -8,9 +10,15 @@ interface TitleProps {
   soundEnabled: boolean;
   onSoundToggle: () => void;
   settings: ReactNode;
+  animated: boolean;
 }
 
-export function Title({ started, onStart, soundEnabled, onSoundToggle, settings }: TitleProps) {
+export function Title({ started, onStart, soundEnabled, onSoundToggle, settings, animated }: TitleProps) {
+  const { isStatic, isPaused } = useBackgroundMotion(animated);
+  const motionStyle: CSSProperties = {
+    animationName: isStatic ? 'none' : undefined,
+    animationPlayState: isPaused ? 'paused' : 'running',
+  };
   return (
     <main className="title-screen">
       <header className="title-hud">
@@ -30,10 +38,13 @@ export function Title({ started, onStart, soundEnabled, onSoundToggle, settings 
         <p className="pixel-label title-eyebrow">8-BIT CAREER ADVENTURE</p>
         <h1 id="game-title">Career<span>Quest</span></h1>
         <p className="title-description">Small missions. Real skills. Your next level.</p>
-        <div className="title-coins" aria-hidden="true"><span /><span /><span /></div>
+        <div className="title-coins" aria-hidden="true">
+          {[0, 1, 2].map((coin) => <span key={coin} data-title-animated="true" style={motionStyle} />)}
+        </div>
         <PixelButton onClick={onStart}>Press Start</PixelButton>
         <p className="title-status" role="status">{started ? 'Mission selection is coming next.' : 'Click or press Enter'}</p>
       </section>
+      <PixelPlayer motionStyle={motionStyle} />
     </main>
   );
 }

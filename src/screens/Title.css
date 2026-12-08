@@ -51,6 +51,20 @@
 .title-status { min-height: 1.5em; color: var(--color-coin); font-size: 0.8125rem; line-height: 1.5; }
 .title-hero .pixel-button { min-width: 210px; }
 
+/* The dedicated sky row ends before the panel starts, at every height breakpoint. */
+.title-shell .background-flocks { top: calc(var(--title-inset) + var(--title-hud-height)); height: var(--title-sky-height); bottom: auto; overflow: hidden; }
+.title-shell .background-flock-0 { top: 12px; }
+.title-shell .background-flock-1 { top: 18px; }
+.title-shell .background-far-clouds, .title-shell .background-near-clouds { top: calc(var(--title-inset) + var(--title-hud-height) + 8px); }
+.title-shell .background-sun { top: calc(var(--title-inset) + var(--title-hud-height) + 10px); right: 8%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .title-coins span { animation: coin-bob 2.4s ease-in-out infinite alternate; }
+  .title-coins span:nth-child(2) { animation-delay: -0.8s; }
+  .title-coins span:nth-child(3) { animation-delay: -1.6s; }
+}
+@keyframes coin-bob { from { transform: translateY(2px); } to { transform: translateY(-2px); } }
+
 @media (max-width: 480px) {
   .sound-label { display: none; }
   .title-hero h1 span { display: block; }
@@ -70,8 +84,18 @@
 }
 
 @media (max-height: 380px) {
-  .title-shell { --title-inset: 6px; --title-sky-height: 32px; --title-floor-space: 52px; }
+  .title-shell { --title-inset: 6px; --title-sky-height: 48px; --title-floor-space: 52px; }
   .title-hero { gap: 5px; padding: 8px 16px; }
   .title-hero h1 span { display: inline; }
   .title-coins span { width: 16px; height: 18px; }
+}
+
+@media (max-height: 320px) and (min-width: 480px) {
+  .title-hero { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; width: calc(100% - 52px); justify-self: end; }
+  .title-hero h1 { font-size: 1rem; }
+  .title-hero h1, .title-description { grid-column: 1; }
+  .title-coins { grid-column: 2; grid-row: 1; }
+  .title-hero .pixel-button { grid-column: 2; grid-row: 2; min-width: 150px; }
+  .title-status { grid-column: 1 / -1; }
+  .title-screen .pixel-player { left: 8px; width: 30px; height: 40px; }
 }

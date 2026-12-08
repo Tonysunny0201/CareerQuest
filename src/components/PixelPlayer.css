@@ -1,0 +1,17 @@
+.pixel-player { position: absolute; bottom: 48px; left: clamp(20px, 13vw, 180px); width: 60px; height: 80px; image-rendering: pixelated; shape-rendering: crispEdges; pointer-events: none; }
+.player-outline, .player-hair, .player-glasses { fill: var(--player-ink); }
+.player-backpack { fill: var(--player-pack); }
+.player-skin { fill: var(--player-skin); }
+.player-lenses { fill: var(--player-lenses); }
+.player-jacket { fill: var(--player-jacket); }
+.player-trim { fill: var(--player-trim); }
+.player-trousers { fill: var(--player-trousers); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pixel-player-body { animation: player-idle 2.8s steps(2, end) infinite alternate; }
+}
+@keyframes player-idle { to { transform: translateY(-0.4px); } }
+
+@media (max-width: 480px), (max-height: 600px) {
+  .pixel-player { width: 42px; height: 56px; }
+}

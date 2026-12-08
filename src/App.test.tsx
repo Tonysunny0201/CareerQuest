@@ -42,11 +42,17 @@ it('opens a labeled settings dialog and restores focus on close or Escape cancel
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   await user.click(trigger);
   expect(screen.getByRole('dialog', { name: 'Display settings' })).toBeVisible();
+  const closeButton = screen.getByRole('button', { name: 'Close display settings' });
+  expect(closeButton).toHaveFocus();
+  await user.tab({ shift: true });
+  expect(screen.getByRole('checkbox', { name: 'Animated background' })).toHaveFocus();
+  await user.tab();
+  expect(closeButton).toHaveFocus();
   await user.click(screen.getByRole('button', { name: 'Close display settings' }));
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   expect(trigger).toHaveFocus();
   await user.keyboard('{Enter}');
-  fireEvent.cancel(screen.getByRole('dialog'));
+  fireEvent(screen.getByRole('dialog'), new Event('cancel', { cancelable: true }));
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   expect(trigger).toHaveFocus();
 });
@@ -60,6 +66,7 @@ it('keeps the saved Animated background choice when the dialog closes and after 
   await user.click(setting);
   expect(setting).not.toBeChecked();
   expect(container.querySelector('.game-background')).toHaveAttribute('data-motion', 'static');
+  container.querySelectorAll('[data-title-animated]').forEach((node) => expect(node).toHaveStyle({ animationName: 'none' }));
   await user.click(screen.getByRole('button', { name: 'Close display settings' }));
   unmount();
   render(<GameProvider><App /></GameProvider>);

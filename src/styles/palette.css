@@ -12,6 +12,13 @@
   --color-ink: #111a28;
   --color-focus: #85e4ff;
   --color-backdrop: #10182cbf;
+  --player-ink: #17213a;
+  --player-skin: #efb27d;
+  --player-lenses: #d7f4ff;
+  --player-jacket: #42a6a0;
+  --player-trim: #9de0cf;
+  --player-trousers: #435780;
+  --player-pack: #e78e47;
 }
 
 /* Scene palettes live here so foreground colors stay stable across every time of day. */
