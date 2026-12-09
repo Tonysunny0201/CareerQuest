@@ -5,15 +5,15 @@ import { useBackgroundMotion } from '../hooks/useBackgroundMotion';
 import './Title.css';
 
 interface TitleProps {
-  started: boolean;
   onStart: () => void;
+  onContinue?: () => void;
   soundEnabled: boolean;
   onSoundToggle: () => void;
   settings: ReactNode;
   animated: boolean;
 }
 
-export function Title({ started, onStart, soundEnabled, onSoundToggle, settings, animated }: TitleProps) {
+export function Title({ onStart, onContinue, soundEnabled, onSoundToggle, settings, animated }: TitleProps) {
   const { isStatic, isPaused } = useBackgroundMotion(animated);
   const motionStyle: CSSProperties = {
     animationName: isStatic ? 'none' : undefined,
@@ -43,8 +43,11 @@ export function Title({ started, onStart, soundEnabled, onSoundToggle, settings,
         </div>
         <div className="title-start-panel">
           <p className="title-description">Small missions. Real skills. Your next level.</p>
-          <PixelButton onClick={onStart}>Press Start</PixelButton>
-          <p className="title-status pixel-label" role="status">{started ? 'Mission selection is coming next.' : 'Click or press Enter'}</p>
+          <div className="title-start-actions">
+            <PixelButton onClick={onStart}>Press Start</PixelButton>
+            {onContinue && <PixelButton onClick={onContinue}>Continue</PixelButton>}
+          </div>
+          <p className="title-status pixel-label" role="status">Click or press Enter</p>
         </div>
       </section>
       <PixelPlayer motionStyle={motionStyle} />

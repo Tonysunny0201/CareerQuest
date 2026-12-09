@@ -31,8 +31,27 @@ it('shows the title banner, separate start panel and HUD scores, and accepts Ent
   await user.tab();
   expect(screen.getByRole('button', { name: 'Press Start' })).toHaveFocus();
   await user.keyboard('{Enter}');
-  expect(screen.getByRole('status')).toHaveTextContent('Mission selection is coming next.');
-  expect(screen.getByRole('button', { name: 'Press Start' })).toHaveFocus();
+  expect(screen.getByRole('heading', { name: 'Select difficulty' })).toHaveFocus();
+  expect(screen.queryByRole('button', { name: 'Continue' })).not.toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /advanced/i })).toBeDisabled();
+});
+
+it('starts an Intern run, opens a mission placeholder and offers Continue after remount', async () => {
+  const user = userEvent.setup();
+  const first = render(<GameProvider><App /></GameProvider>);
+  expect(screen.queryByRole('button', { name: 'Continue' })).not.toBeInTheDocument();
+  await user.click(screen.getByRole('button', { name: /press start/i }));
+  await user.click(screen.getByRole('button', { name: /beginner/i }));
+  expect(screen.getByRole('heading', { name: 'Level map' })).toBeVisible();
+  await user.click(screen.getByRole('button', { name: 'Open next mission' }));
+  expect(screen.getByRole('heading', { name: 'Mission' })).toBeVisible();
+  await user.click(screen.getByRole('button', { name: 'Back' }));
+  expect(screen.getByRole('heading', { name: 'Level map' })).toBeVisible();
+  first.unmount();
+
+  render(<GameProvider><App /></GameProvider>);
+  await user.click(screen.getByRole('button', { name: 'Continue' }));
+  expect(screen.getByRole('heading', { name: 'Level map' })).toBeVisible();
 });
 
 it('provides a muted-by-default sound preference toggle in the HUD', async () => {
