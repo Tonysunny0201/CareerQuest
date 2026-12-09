@@ -390,3 +390,10 @@ Final scaffold checks: lint/type-check passed, 32 tests across 2 files passed, b
 - The run engine derives placement, bypassed ranks, the next mission, the current rank and total XP from the authored order and completion records. Completed missions can be replayed without changing their original award or timestamp.
 - Hint previews expose the next hint ID and its actual XP cost before revealing the text. Revealing by that ID makes duplicate requests idempotent. The potential award stops decreasing at the XP floor, and replay hints leave previously awarded XP intact.
 - Topic loading and run rules are ready for screen integration. At this stage the tests exercise both through the Vite/Vitest toolchain. See [engine evidence](evidence/06-engine.md).
+
+## 15. Run state and persistence — 2026-12-09 — BUILD
+
+- GameProvider holds the active run, screen union and preferences. The reducer delegates progression to the existing engine, and the provider derives rank, XP and playable missions from completion records.
+- Save version 1 stores the topic and content versions, difficulty, mission progress and preferences under `careerquest:run`. A reload opens the title and Continue enters the map. A new run can replace the existing run after confirmation. The earlier display-setting key still carries the background preference before a run exists.
+- `saveLoadFailed` covers missing, corrupt and incompatible saves. Unreadable data stays in storage until an explicit start or reset. `notSaving` covers blocked reads or failed writes. State updates still work in memory, and the next change retries a failed write.
+- The placeholder screens exercise navigation and resume. The two save flags are available to future screens, and mission answer controls are part of the renderer milestone. See [state evidence](evidence/07-state.md).

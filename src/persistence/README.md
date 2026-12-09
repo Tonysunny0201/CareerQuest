@@ -1,3 +1,3 @@
-# Persistence (planned)
+# Persistence
 
-Implement one versioned localStorage save with try/catch around reading, parsing and writing. Check supported version and minimal fields; offer Start new run for corrupt or incompatible data. Keep playing in memory if storage is unavailable. No Zod save schema or migration system.
+The run adapter reads and writes one versioned localStorage record with shape and compatibility checks. The provider starts fresh when a save cannot be loaded and keeps progress in memory if storage is unavailable.
